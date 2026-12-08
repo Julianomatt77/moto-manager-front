@@ -102,6 +102,26 @@
   </div>
 </section>
 
+<section class="py-8" aria-labelledby="presentation-titre">
+  <div class="mx-auto max-w-4xl px-4">
+    <h2 id="presentation-titre" class="mb-8 text-center font-heading text-3xl font-bold text-text md:text-4xl">
+      Moto Manager en vidéo
+    </h2>
+
+    <div class="surface overflow-hidden rounded-[28px] p-3">
+      <video class="aspect-video w-full rounded-2xl bg-black/40 object-contain"
+             controls
+             playsinline
+             preload="metadata"
+             aria-label="Vidéo de présentation de Moto Manager">
+        <source src="assets/presentation.webm" type="video/webm" />
+        Votre navigateur ne permet pas de lire cette vidéo.
+        <a href="assets/presentation.webm">Télécharger la vidéo</a>
+      </video>
+    </div>
+  </div>
+</section>
+
 @if (!isLoggedIn) {
   <section class="pb-16">
     <div class="mx-auto max-w-4xl px-4">
