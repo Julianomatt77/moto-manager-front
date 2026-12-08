@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moto Manager — 3 directions visuelles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* ============ BASE ============ */
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: 'Ubuntu', system-ui, sans-serif;
+    background: #0B1220;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4, .heading {
+    font-family: 'Montserrat', system-ui, sans-serif;
+    letter-spacing: -.02em;
+    margin: 0;
+  }
+  button { font: inherit; border: 0; background: none; color: inherit; }
+  a { color: inherit; text-decoration: none; }
+  svg { display: block; }
+
+  .stage {
+    --radius: 24px;
+    --chart-line: #2563EB;
+    --chart-fill: rgba(37, 99, 235, .18);
+    --muted: #475569;
+    --ink: #0F172A;
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    color: var(--ink);
+    transition: background-color .45s ease, color .45s ease;
+  }
+
+  /* ambient blobs */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: .5;
+    transition: background .55s ease, opacity .55s ease;
+  }
+  .b1 { width: 560px; height: 560px; top: -180px; left: -120px; }
+  .b2 { width: 520px; height: 520px; top: 8%; right: -160px; }
+  .b3 { width: 620px; height: 620px; bottom: -280px; left: 32%; }
+
+  .shell {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 264px minmax(0, 1fr);
+    gap: 22px;
+    max-width: 1560px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 100vh;
+  }
+
+  /* ============ SIDEBAR ============ */
+  .sidebar {
+    position: sticky;
+    top: 20px;
+    height: calc(100vh - 40px);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 22px 16px;
+    border-radius: var(--radius);
+    transition: background .45s ease, border-color .45s ease, box-shadow .45s ease, border-radius .45s ease;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 6px 16px;
+    border-bottom: 1px solid currentColor;
+    border-bottom-color: var(--hairline, rgba(15, 23, 42, .08));
+  }
+  .brand-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 19px;
+    color: #fff;
+    background: linear-gradient(140deg, #3B82F6, #1D4ED8);
+    box-shadow: 0 8px 18px -8px rgba(37, 99, 235, .8), inset 0 1px 0 rgba(255, 255, 255, .45);
+    flex: none;
+  }
+  .brand-name {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.15;
+  }
+  .brand-sub {
+    font-size: 11px;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .nav { display: flex; flex-direction: column; gap: 4px; }
+  .nav-label {
+    font-size: 10.5px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 12px 12px 6px;
+  }
+  .nav a, .nav button,
+  .nav-foot a, .nav-foot button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--nav-ink, #1E40AF);
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease, box-shadow .25s ease, transform .35s cubic-bezier(.2, .8, .2, 1);
+    text-align: left;
+    width: 100%;
+  }
+  .nav a svg, .nav button svg,
+  .nav-foot a svg, .nav-foot button svg { flex: none; opacity: .85; }
+  .nav a:hover, .nav button:hover,
+  .nav-foot a:hover, .nav-foot button:hover { background: var(--hover, rgba(37, 99, 235, .08)); }
+  .nav a.active {
+    font-weight: 600;
+    color: var(--active-ink, #1D4ED8);
+    background: var(--active-bg, rgba(37, 99, 235, .12));
+    box-shadow: var(--active-glow, inset 0 0 0 1px rgba(37, 99, 235, .16));
+  }
+  .nav a.active svg { opacity: 1; }
+  .nav-foot { margin-top: auto; display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--hairline, rgba(15, 23, 42, .08)); }
+  .nav-foot .danger { color: var(--danger, #DC2626); }
+  .nav-foot .danger:hover { background: var(--danger-bg, rgba(220, 38, 38, .08)); }
+
+  .user-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 14px;
+    transition: background .4s ease, border-color .4s ease;
+  }
+  .avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    color: #fff;
+    background: linear-gradient(140deg, #F97316, #EA580C);
+    flex: none;
+  }
+  .user-name { font-size: 13px; font-weight: 600; line-height: 1.2; }
+  .user-plan { font-size: 11px; color: var(--muted); }
+
+  /* ============ MAIN ============ */
+  .main { display: flex; flex-direction: column; gap: 18px; padding: 8px 4px 96px; min-width: 0; }
+  .topbar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 6px 4px 2px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--chart-line);
+  }
+  h1 { font-size: clamp(26px, 2.5vw, 34px); font-weight: 700; line-height: 1.12; }
+  .subtitle { margin: 6px 0 0; font-size: 14.5px; color: var(--muted); max-width: 46ch; }
+  .actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+  .seg {
+    display: flex;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 12px;
+    background: var(--seg-bg, rgba(255, 255, 255, .6));
+    border: 1px solid var(--seg-border, rgba(15, 23, 42, .07));
+    transition: background .4s ease, border-color .4s ease;
+  }
+  .seg button {
+    padding: 7px 13px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+  }
+  .seg button.on {
+    background: var(--seg-on-bg, #fff);
+    color: var(--ink);
+    box-shadow: 0 2px 8px -2px rgba(15, 23, 42, .18);
+    font-weight: 600;
+  }
+  .seg button:hover { color: var(--ink); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease;
+    white-space: nowrap;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary {
+    color: #fff;
+    background: var(--btn-bg, linear-gradient(135deg, #F97316, #EA580C));
+    box-shadow: var(--btn-shadow, 0 10px 22px -10px rgba(249, 115, 22, .9));
+  }
+  .btn-primary:hover { box-shadow: var(--btn-shadow-hover, 0 14px 26px -10px rgba(249, 115, 22, .95)); transform: translateY(-1px); }
+  .btn-ghost {
+    color: var(--btn-ghost-ink, #1D4ED8);
+    background: var(--btn-ghost-bg, rgba(255, 255, 255, .65));
+    border: 1px solid var(--btn-ghost-border, rgba(15, 23, 42, .08));
+  }
+  .btn-ghost:hover { background: var(--btn-ghost-hover, rgba(255, 255, 255, .95)); }
+
+  /* ============ PANELS ============ */
+  .panel {
+    position: relative;
+    border-radius: var(--radius);
+    padding: 20px;
+    transition: background .45s ease, border-color .45s ease, box-shadow .45s ease, border-radius .45s ease;
+  }
+  .panel-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .panel-title { font-size: 15px; font-weight: 700; }
+  .panel-sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  .link {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--chart-line);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .link:hover { text-decoration: underline; }
+
+  /* ============ STATS ============ */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .stat {
+    position: relative;
+    overflow: hidden;
+    padding: 18px;
+  }
+  .stat-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .stat-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    color: var(--icon-ink, #1D4ED8);
+    background: var(--icon-bg, rgba(37, 99, 235, .12));
+    transition: background .4s ease, color .4s ease;
+  }
+  .stat-icon.warm { color: var(--icon-warm-ink, #C2410C); background: var(--icon-warm-bg, rgba(249, 115, 22, .14)); }
+  .stat-label { font-size: 12px; color: var(--muted); font-weight: 500; margin-top: 14px; }
+  .stat-value {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(22px, 2vw, 28px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-top: 2px;
+    letter-spacing: -.03em;
+  }
+  .stat-value small { font-size: 14px; font-weight: 600; opacity: .7; }
+  .delta {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .delta.up { color: var(--up, #C2410C); }
+  .delta.good { color: var(--good, #15803D); }
+
+  /* ============ LAYOUT ============ */
+  .cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+  }
+  .side-stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+  /* chart */
+  .chart-wrap { position: relative; }
+  .chart { width: 100%; height: auto; overflow: visible; }
+  .grid-line { stroke: var(--grid, rgba(15, 23, 42, .08)); stroke-width: 1; stroke-dasharray: 3 5; }
+  .axis-label { fill: var(--muted); font-family: 'Ubuntu', sans-serif; font-size: 11px; }
+  .area { fill: url(#g-glass); }
+  .line { fill: none; stroke: var(--chart-line); stroke-width: 2.5; stroke-linecap: round; }
+  .dot { fill: var(--dot-fill, #fff); stroke: var(--chart-line); stroke-width: 2.5; }
+  .dot-last { fill: var(--chart-line); stroke: var(--dot-halo, rgba(37, 99, 235, .22)); stroke-width: 8; }
+  .tip-bg { fill: var(--tip-bg, #1D4ED8); }
+  .tip-txt { fill: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 13px; }
+
+  /* maintenance */
+  .next { display: flex; flex-direction: column; gap: 14px; }
+  .next-head { display: flex; align-items: center; gap: 12px; }
+  .next-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    color: var(--icon-warm-ink, #C2410C);
+    background: var(--icon-warm-bg, rgba(249, 115, 22, .14));
+    flex: none;
+  }
+  .next-title { font-size: 14px; font-weight: 700; line-height: 1.3; }
+  .next-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .bar {
+    height: 8px;
+    border-radius: 99px;
+    background: var(--track, rgba(15, 23, 42, .09));
+    overflow: hidden;
+  }
+  .bar > span {
+    display: block;
+    height: 100%;
+    width: 92%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #F97316, #FB923C);
+    box-shadow: 0 0 14px rgba(249, 115, 22, .6);
+  }
+  .bar-meta { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+
+  .moto-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background .2s ease;
+  }
+  .moto-row:hover { background: var(--hover, rgba(37, 99, 235, .08)); }
+  .moto-emoji { display: none; }
+  .moto-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 99px;
+    flex: none;
+    background: var(--chart-line);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--chart-line) 18%, transparent);
+  }
+  .moto-dot.alt { background: #F97316; box-shadow: 0 0 0 4px rgba(249, 115, 22, .16); }
+  .moto-name { font-size: 13px; font-weight: 600; }
+  .moto-meta { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+  .moto-km { margin-left: auto; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+
+  /* table */
+  .table-scroll { overflow-x: auto; margin: 0 -6px; padding: 0 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 560px; }
+  thead th {
+    text-align: left;
+    font-size: 10.5px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    padding: 0 10px 10px;
+    white-space: nowrap;
+  }
+  thead th:last-child { text-align: right; }
+  tbody td { padding: 12px 10px; border-top: 1px solid var(--hairline, rgba(15, 23, 42, .08)); }
+  tbody tr { transition: background .2s ease; }
+  tbody tr:hover { background: var(--row-hover, rgba(37, 99, 235, .05)); }
+  tbody tr:first-child td { border-top: 0; }
+  .exp-name { font-weight: 600; }
+  .exp-cat { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    background: var(--badge-bg, rgba(37, 99, 235, .1));
+    color: var(--badge-ink, #1D4ED8);
+  }
+  .badge::before { content: ""; width: 6px; height: 6px; border-radius: 99px; background: currentColor; }
+  .badge.warm { background: rgba(249, 115, 22, .14); color: #C2410C; }
+  .badge.good { background: rgba(22, 163, 74, .13); color: #15803D; }
+  .badge.violet { background: rgba(124, 58, 237, .13); color: #6D28D9; }
+  .amount { text-align: right; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 13.5px; white-space: nowrap; }
+  .muted { color: var(--muted); }
+  td.date { color: var(--muted); white-space: nowrap; }
+
+  /* ============ THEME 1 — GLASSMORPHISM ============ */
+  .stage[data-style="glass"] {
+    background:
+      radial-gradient(120% 90% at 100% 0%, #E4EDFF 0%, transparent 55%),
+      radial-gradient(110% 90% at 0% 100%, #E8F0FF 0%, transparent 55%),
+      linear-gradient(150deg, #F4F8FF 0%, #E6EEFF 48%, #EEF4FF 100%);
+    --nav-ink: #1E40AF;
+  }
+  .stage[data-style="glass"] .blob { opacity: .55; }
+  .stage[data-style="glass"] .b1 { background: #93C5FD; }
+  .stage[data-style="glass"] .b2 { background: #FDBA74; opacity: .22; }
+  .stage[data-style="glass"] .b3 { background: #BFDBFE; opacity: .5; }
+  .stage[data-style="glass"] .sidebar,
+  .stage[data-style="glass"] .panel,
+  .stage[data-style="glass"] .user-chip {
+    background: rgba(255, 255, 255, .58);
+    border: 1px solid rgba(255, 255, 255, .85);
+    box-shadow: 0 20px 46px -24px rgba(30, 64, 175, .38), inset 0 1px 0 rgba(255, 255, 255, .95);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    backdrop-filter: blur(22px) saturate(160%);
+  }
+  .stage[data-style="glass"] .stat:hover {
+    background: rgba(255, 255, 255, .74);
+    box-shadow: 0 26px 54px -24px rgba(30, 64, 175, .48), inset 0 1px 0 #fff;
+    transform: translateY(-2px);
+  }
+  .stage[data-style="glass"] .stat { transition: background .3s ease, box-shadow .3s ease, transform .3s ease; }
+  .stage[data-style="glass"] .seg { background: rgba(255, 255, 255, .55); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .stage[data-style="glass"] .user-chip { padding: 10px; box-shadow: none; background: rgba(255, 255, 255, .45); }
+
+  /* ============ THEME 2 — LIQUID GLASS ============ */
+  .stage[data-style="liquid"] {
+    background:
+      radial-gradient(90% 70% at 12% 0%, #0F1B36 0%, transparent 60%),
+      radial-gradient(80% 70% at 100% 100%, #14102E 0%, transparent 60%),
+      linear-gradient(180deg, #070B14 0%, #050710 100%);
+    --ink: #F4F7FF;
+    --muted: #A3B1CB;
+    --hairline: rgba(255, 255, 255, .10);
+    --hover: rgba(255, 255, 255, .08);
+    --nav-ink: #C7D3EA;
+    --active-ink: #FFFFFF;
+    --active-bg: linear-gradient(90deg, rgba(96, 165, 250, .26), rgba(167, 139, 250, .18));
+    --active-glow: inset 0 0 0 1px rgba(255, 255, 255, .20), 0 10px 26px -14px rgba(96, 165, 250, .8);
+    --chart-line: #7DD3FC;
+    --chart-fill: rgba(125, 211, 252, .18);
+    --grid: rgba(255, 255, 255, .09);
+    --danger: #FDA4AF;
+    --danger-bg: rgba(244, 63, 94, .16);
+    --up: #FDBA74;
+    --good: #6EE7B7;
+    --seg-bg: rgba(255, 255, 255, .07);
+    --seg-border: rgba(255, 255, 255, .12);
+    --seg-on-bg: rgba(255, 255, 255, .16);
+    --btn-primary: linear-gradient(135deg, #FB923C, #F43F5E);
+    --btn-shadow: 0 12px 30px -10px rgba(244, 63, 94, .7);
+    --btn-ghost-ink: #DCE6F8;
+    --btn-ghost-bg: rgba(255, 255, 255, .07);
+    --btn-ghost-border: rgba(255, 255, 255, .16);
+    --btn-ghost-hover: rgba(255, 255, 255, .14);
+    --icon-ink: #A5D8FF;
+    --icon-bg: rgba(96, 165, 250, .18);
+    --icon-warm-ink: #FDBA74;
+    --icon-warm-bg: rgba(251, 146, 60, .18);
+    --track: rgba(255, 255, 255, .12);
+    --row-hover: rgba(255, 255, 255, .045);
+    --dot-fill: #0A1020;
+    --tip-bg: rgba(15, 23, 42, .92);
+  }
+  .stage[data-style="liquid"] .blob { filter: blur(95px); opacity: .5; mix-blend-mode: screen; animation: drift 20s ease-in-out infinite alternate; }
+  .stage[data-style="liquid"] .b1 { background: #2563EB; }
+  .stage[data-style="liquid"] .b2 { background: #7C3AED; animation-delay: -7s; }
+  .stage[data-style="liquid"] .b3 { background: #F97316; opacity: .26; animation-delay: -12s; }
+  @keyframes drift {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(40px, -30px, 0) scale(1.12); }
+  }
+  .stage[data-style="liquid"] .sidebar,
+  .stage[data-style="liquid"] .panel {
+    background: linear-gradient(155deg, rgba(255, 255, 255, .16) 0%, rgba(16, 24, 44, .58) 40%, rgba(9, 14, 27, .72) 100%);
+    border: 1px solid rgba(255, 255, 255, .16);
+    box-shadow: 0 34px 70px -34px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .34);
+    -webkit-backdrop-filter: blur(26px) saturate(185%);
+    backdrop-filter: blur(26px) saturate(185%);
+  }
+  .stage[data-style="liquid"] .panel::after,
+  .stage[data-style="liquid"] .sidebar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .16), transparent 34%);
+    pointer-events: none;
+    opacity: .8;
+  }
+  .stage[data-style="liquid"] .stat { overflow: hidden; }
+  .stage[data-style="liquid"] .stat::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: conic-gradient(from 130deg, #60A5FA, #A78BFA, #FB923C, #22D3EE, #60A5FA);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity .4s ease;
+    pointer-events: none;
+  }
+  .stage[data-style="liquid"] .stat:hover::before { opacity: .65; }
+  .stage[data-style="liquid"] .stat:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 255, 255, .45);
+  }
+  .stage[data-style="liquid"] .stat { transition: transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s ease; }
+  .stage[data-style="liquid"] .user-chip {
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 255, 255, .10);
+  }
+  .stage[data-style="liquid"] .brand { border-bottom-color: rgba(255, 255, 255, .10); }
+  .stage[data-style="liquid"] .brand-mark { background: linear-gradient(140deg, #60A5FA, #7C3AED); box-shadow: 0 10px 24px -8px rgba(96, 165, 250, .9), inset 0 1px 0 rgba(255, 255, 255, .5); }
+  .stage[data-style="liquid"] .avatar { background: linear-gradient(140deg, #FB923C, #F43F5E); }
+  .stage[data-style="liquid"] .area { fill: url(#g-liquid); }
+  .stage[data-style="liquid"] .dot { fill: #0B1220; }
+  .stage[data-style="liquid"] .dot-last { fill: #7DD3FC; stroke: rgba(125, 211, 252, .25); }
+  .stage[data-style="liquid"] .badge { background: rgba(96, 165, 250, .16); color: #BFDBFE; }
+  .stage[data-style="liquid"] .badge.warm { background: rgba(251, 146, 60, .16); color: #FDBA74; }
+  .stage[data-style="liquid"] .badge.good { background: rgba(52, 211, 153, .14); color: #6EE7B7; }
+  .stage[data-style="liquid"] .badge.violet { background: rgba(167, 139, 250, .16); color: #C4B5FD; }
+
+  /* ============ THEME 3 — SPATIAL UI ============ */
+  .stage[data-style="spatial"] {
+    background:
+      radial-gradient(95% 60% at 50% 112%, rgba(255, 159, 10, .20) 0%, transparent 58%),
+      radial-gradient(70% 50% at 8% -10%, rgba(56, 189, 248, .22) 0%, transparent 60%),
+      radial-gradient(60% 50% at 95% 10%, rgba(129, 140, 248, .16) 0%, transparent 60%),
+      linear-gradient(180deg, #050A14 0%, #08111F 52%, #0A1628 100%);
+    --ink: #F6F8FC;
+    --muted: #9FB0C9;
+    --hairline: rgba(255, 255, 255, .12);
+    --hover: rgba(255, 255, 255, .09);
+    --nav-ink: #C3D2E8;
+    --active-ink: #FFFFFF;
+    --active-bg: linear-gradient(180deg, rgba(56, 189, 248, .32), rgba(56, 189, 248, .12));
+    --active-glow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 12px 28px -10px rgba(56, 189, 248, .65);
+    --chart-line: #64D2FF;
+    --chart-fill: rgba(100, 210, 255, .16);
+    --grid: rgba(255, 255, 255, .10);
+    --danger: #FCA5A5;
+    --danger-bg: rgba(239, 68, 68, .16);
+    --up: #FFC16B;
+    --good: #7DECC0;
+    --seg-bg: rgba(255, 255, 255, .08);
+    --seg-border: rgba(255, 255, 255, .14);
+    --seg-on-bg: rgba(255, 255, 255, .18);
+    --btn-primary: linear-gradient(135deg, #FF9F0A, #FF6B00);
+    --btn-shadow: 0 14px 34px -12px rgba(255, 159, 10, .8);
+    --btn-ghost-ink: #E6F4FF;
+    --btn-ghost-bg: rgba(255, 255, 255, .09);
+    --btn-ghost-border: rgba(255, 255, 255, .18);
+    --btn-ghost-hover: rgba(255, 255, 255, .16);
+    --icon-ink: #8EE3FF;
+    --icon-bg: linear-gradient(150deg, rgba(100, 210, 255, .26), rgba(100, 210, 255, .08));
+    --icon-warm-ink: #FFC16B;
+    --icon-warm-bg: linear-gradient(150deg, rgba(255, 159, 10, .26), rgba(255, 159, 10, .08));
+    --track: rgba(255, 255, 255, .14);
+    --row-hover: rgba(255, 255, 255, .05);
+    --dot-fill: #07101E;
+    --tip-bg: rgba(6, 12, 24, .85);
+  }
+  .stage[data-style="spatial"] .blob { filter: blur(110px); opacity: .34; }
+  .stage[data-style="spatial"] .b1 { background: #38BDF8; }
+  .stage[data-style="spatial"] .b2 { background: #818CF8; opacity: .3; }
+  .stage[data-style="spatial"] .b3 { background: #FF9F0A; opacity: .18; }
+  .stage[data-style="spatial"] .shell { gap: 28px; padding: 26px; }
+  .stage[data-style="spatial"] .sidebar,
+  .stage[data-style="spatial"] .panel {
+    background: rgba(255, 255, 255, .10);
+    border: 1px solid rgba(255, 255, 255, .22);
+    border-radius: 28px;
+    box-shadow:
+      0 46px 100px -46px rgba(0, 0, 0, .85),
+      0 8px 30px -18px rgba(0, 0, 0, .6),
+      inset 0 1px 0 rgba(255, 255, 255, .48),
+      inset 0 -1px 0 rgba(255, 255, 255, .06);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    backdrop-filter: blur(40px) saturate(180%);
+  }
+  .stage[data-style="spatial"] .stat { padding: 20px; }
+  .stage[data-style="spatial"] .stat,
+  .stage[data-style="spatial"] .moto-row {
+    transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s ease, background .3s ease;
+  }
+  .stage[data-style="spatial"] .stat:hover {
+    transform: translateY(-4px) scale(1.012);
+    box-shadow:
+      0 60px 110px -50px rgba(0, 0, 0, .9),
+      0 0 0 1px rgba(255, 255, 255, .30),
+      inset 0 1px 0 rgba(255, 255, 255, .55);
+    background: rgba(255, 255, 255, .13);
+  }
+  .stage[data-style="spatial"] .sidebar { padding: 24px 18px; }
+  .stage[data-style="spatial"] .nav a { padding: 12px 13px; border-radius: 14px; }
+  .stage[data-style="spatial"] .nav a.active { box-shadow: var(--active-glow); }
+  .stage[data-style="spatial"] .user-chip { background: rgba(255, 255, 255, .09); border: 1px solid rgba(255, 255, 255, .14); }
+  .stage[data-style="spatial"] .brand { border-bottom-color: rgba(255, 255, 255, .12); }
+  .stage[data-style="spatial"] .brand-mark { background: linear-gradient(150deg, #64D2FF, #0A84FF); box-shadow: 0 12px 30px -10px rgba(100, 210, 255, .9), inset 0 1px 0 rgba(255, 255, 255, .5); }
+  .stage[data-style="spatial"] .avatar { background: linear-gradient(150deg, #FF9F0A, #FF6B00); }
+  .stage[data-style="spatial"] .area { fill: url(#g-spatial); }
+  .stage[data-style="spatial"] .dot { fill: #07101E; stroke: #64D2FF; }
+  .stage[data-style="spatial"] .dot-last { fill: #64D2FF; stroke: rgba(100, 210, 255, .28); }
+  .stage[data-style="spatial"] .badge { background: rgba(100, 210, 255, .16); color: #9FE4FF; }
+  .stage[data-style="spatial"] .badge.warm { background: rgba(255, 159, 10, .18); color: #FFC16B; }
+  .stage[data-style="spatial"] .badge.good { background: rgba(52, 211, 153, .16); color: #7DECC0; }
+  .stage[data-style="spatial"] .badge.violet { background: rgba(129, 140, 248, .18); color: #C7CBFF; }
+  .stage[data-style="spatial"] .topbar { padding: 10px 8px 6px; }
+  .stage[data-style="spatial"] .stats { gap: 18px; }
+  .stage[data-style="spatial"] .cols { gap: 18px; }
+  .stage[data-style="spatial"] .side-stack { gap: 18px; }
+
+  /* ============ SWITCHER ============ */
+  .switcher {
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 16px;
+    background: rgba(9, 14, 26, .82);
+    border: 1px solid rgba(255, 255, 255, .14);
+    box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .14);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(160%);
+    max-width: calc(100vw - 24px);
+    overflow-x: auto;
+  }
+  .switcher button {
+    padding: 9px 15px;
+    border-radius: 11px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #A9B6CC;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .25s ease, color .25s ease, box-shadow .25s ease;
+  }
+  .switcher button:hover { color: #fff; background: rgba(255, 255, 255, .07); }
+  .switcher button[aria-selected="true"] {
+    color: #08111F;
+    background: #F1F6FF;
+    box-shadow: 0 6px 18px -6px rgba(255, 255, 255, .6);
+  }
+  .switcher .divider { width: 1px; height: 20px; background: rgba(255, 255, 255, .14); margin: 0 4px; }
+  .switcher .fonts { font-size: 11px; color: #7F8DA5; padding: 0 10px 0 4px; white-space: nowrap; }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 1180px) {
+    .shell { grid-template-columns: 216px minmax(0, 1fr); gap: 16px; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cols { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 860px) {
+    .shell { grid-template-columns: minmax(0, 1fr); padding: 14px; gap: 14px; }
+    .sidebar { position: static; height: auto; flex-direction: row; align-items: center; gap: 10px; padding: 12px; overflow-x: auto; }
+    .brand { border: 0; padding: 0; }
+    .brand-sub, .user-chip, .nav-label, .nav-foot { display: none; }
+    .nav { flex-direction: row; gap: 4px; }
+    .nav a { padding: 9px 11px; white-space: nowrap; }
+    .nav a span { display: none; }
+    .main { padding-bottom: 100px; }
+  }
+  @media (max-width: 640px) {
+    .stats { grid-template-columns: minmax(0, 1fr); }
+    .topbar { align-items: flex-start; }
+    .actions { width: 100%; }
+    .seg { flex: 1; }
+    .seg button { flex: 1; }
+    .btn-primary { flex: 1; justify-content: center; }
+    .panel { padding: 16px; }
+    .switcher .fonts { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage" data-style="glass" id="stage">
+  <div class="backdrop" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+  </div>
+
+  <div class="shell">
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">M</div>
+        <div>
+          <div class="brand-name">Moto Manager</div>
+          <div class="brand-sub">Gestion moto</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Navigation principale">
+        <div class="nav-label">Navigation</div>
+        <a href="#" aria-current="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.6 12 3l9 7.6V20a1 1 0 0 1-1 1h-5.4v-6.4H9.4V21H4a1 1 0 0 1-1-1z"/></svg>
+          <span>Accueil</span>
+        </a>
+        <a href="#" class="active" aria-current="page">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 5.6A5.6 5.6 0 0 0 5 10.4v3.2a5.6 5.6 0 0 0 9.6 4"/><path d="M4 10.2h7.4M4 13.8h7.4"/></svg>
+          <span>Dépenses</span>
+        </a>
+        <a href="#">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14.6 6.4 3-3a3.4 3.4 0 0 1 4.8 4.8l-3 3"/><path d="M17.6 11.2 11.2 17.6a4 4 0 0 1-2.3 1.1l-4 .7.7-4a4 4 0 0 1 1.1-2.3l6.4-6.4a2.4 2.4 0 0 1 3.4 0l1.1 1.1a2.4 2.4 0 0 1 0 3.4Z"/><path d="m8 16-2 4"/></svg>
+          <span>Entretiens</span>
+        </a>
+        <a href="#">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.6" cy="17" r="3.4"/><circle cx="18.4" cy="17" r="3.4"/><path d="M5.6 17h4.2l2.8-5.4h4.1l1.7 5.4"/><path d="M13.6 8.2h3.2l1.6 3.4"/><path d="M12.2 11.6H8.5"/></svg>
+          <span>Mes motos</span>
+        </a>
+      </nav>
+
+      <div class="nav-foot">
+        <div class="nav-label">Compte</div>
+        <a href="#">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+          <span>CGU</span>
+        </a>
+        <a href="#">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+          <span>Contact</span>
+        </a>
+        <button type="button" class="danger">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4"/><path d="M10 8l4 4-4 4M14 12H3"/></svg>
+          <span>Déconnexion</span>
+        </button>
+      </div>
+
+      <div class="user-chip">
+        <div class="avatar">JM</div>
+        <div>
+          <div class="user-name">Julien Martin</div>
+          <div class="user-plan">2 motos suivies</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ============ MAIN ============ -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">Décembre 2026</div>
+          <h1>Bonjour Julien</h1>
+          <p class="subtitle">Votre budget moto en un coup d'œil — dépenses, entretiens et kilométrage.</p>
+        </div>
+        <div class="actions">
+          <div class="seg" role="group" aria-label="Période">
+            <button class="on" type="button">Mois</button>
+            <button type="button">Trimestre</button>
+            <button type="button">Année</button>
+          </div>
+          <button class="btn btn-ghost" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3.5V6M16 3.5V6"/></svg>
+            Déc. 2026
+          </button>
+          <button class="btn btn-primary" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            Nouvelle dépense
+          </button>
+        </div>
+      </header>
+
+      <!-- stats -->
+      <section class="stats" aria-label="Indicateurs clés">
+        <article class="panel stat">
+          <div class="stat-top">
+            <div class="stat-icon warm">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 5.6A5.6 5.6 0 0 0 5 10.4v3.2a5.6 5.6 0 0 0 9.6 4"/><path d="M4 10.2h7.4M4 13.8h7.4"/></svg>
+            </div>
+          </div>
+          <div class="stat-label">Dépenses ce mois</div>
+          <div class="stat-value">248,50&nbsp;€</div>
+          <div class="delta up">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>
+            +12,4 % vs novembre
+          </div>
+        </article>
+
+        <article class="panel stat">
+          <div class="stat-top">
+            <div class="stat-icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 17.5v-5M9 17.5V9M14.5 17.5v-8M20 17.5V5"/><path d="M3 21h18"/></svg>
+            </div>
+          </div>
+          <div class="stat-label">Total 2026</div>
+          <div class="stat-value">1 842,00&nbsp;€</div>
+          <div class="delta">8 mois suivis</div>
+        </article>
+
+        <article class="panel stat">
+          <div class="stat-top">
+            <div class="stat-icon warm">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14.6 6.4 3-3a3.4 3.4 0 0 1 4.8 4.8l-3 3"/><path d="M17.6 11.2 11.2 17.6a4 4 0 0 1-2.3 1.1l-4 .7.7-4a4 4 0 0 1 1.1-2.3l6.4-6.4a2.4 2.4 0 0 1 3.4 0l1.1 1.1a2.4 2.4 0 0 1 0 3.4Z"/></svg>
+            </div>
+          </div>
+          <div class="stat-label">Entretiens à venir</div>
+          <div class="stat-value">2</div>
+          <div class="delta">prochain dans 12 jours</div>
+        </article>
+
+        <article class="panel stat">
+          <div class="stat-top">
+            <div class="stat-icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.6" cy="17" r="3.4"/><circle cx="18.4" cy="17" r="3.4"/><path d="M5.6 17h4.2l2.8-5.4h4.1l1.7 5.4"/><path d="M13.6 8.2h3.2l1.6 3.4"/></svg>
+            </div>
+          </div>
+          <div class="stat-label">Kilométrage</div>
+          <div class="stat-value">24 850<small> km</small></div>
+          <div class="delta good">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>
+            +620 km ce mois
+          </div>
+        </article>
+      </section>
+
+      <!-- chart + side -->
+      <div class="cols">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Évolution des dépenses</h2>
+              <div class="panel-sub">6 derniers mois · toutes les motos</div>
+            </div>
+            <span class="link">
+              Voir le détail
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+
+          <div class="chart-wrap">
+            <svg class="chart" viewBox="0 0 620 240" role="img" aria-label="Dépenses mensuelles de juillet à décembre 2026">
+              <defs>
+                <linearGradient id="g-glass" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2563EB" stop-opacity=".34"/>
+                  <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="g-liquid" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#7DD3FC" stop-opacity=".42"/>
+                  <stop offset="62%" stop-color="#A78BFA" stop-opacity=".20"/>
+                  <stop offset="100%" stop-color="#FB923C" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="g-spatial" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#64D2FF" stop-opacity=".38"/>
+                  <stop offset="100%" stop-color="#FF9F0A" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+
+              <line class="grid-line" x1="30" y1="40" x2="590" y2="40"/>
+              <line class="grid-line" x1="30" y1="80" x2="590" y2="80"/>
+              <line class="grid-line" x1="30" y1="120" x2="590" y2="120"/>
+              <line class="grid-line" x1="30" y1="160" x2="590" y2="160"/>
+
+              <path class="area" d="M40 115 C 75 115 110 83 145 83 C 180 83 215 98 250 98 C 285 98 320 69 355 69 C 390 69 425 89 460 89 C 495 89 530 50 565 50 L565 190 L40 190 Z"/>
+              <path class="line" d="M40 115 C 75 115 110 83 145 83 C 180 83 215 98 250 98 C 285 98 320 69 355 69 C 390 69 425 89 460 89 C 495 89 530 50 565 50"/>
+
+              <circle class="dot" cx="40" cy="115" r="3.4"/>
+              <circle class="dot" cx="145" cy="83" r="3.4"/>
+              <circle class="dot" cx="250" cy="98" r="3.4"/>
+              <circle class="dot" cx="355" cy="69" r="3.4"/>
+              <circle class="dot" cx="460" cy="89" r="3.4"/>
+              <circle class="dot-last" cx="565" cy="50" r="4.2"/>
+
+              <g>
+                <rect class="tip-bg" x="497" y="8" width="104" height="32" rx="10"/>
+                <text class="tip-txt" x="549" y="29" text-anchor="middle">248,50 €</text>
+              </g>
+
+              <text class="axis-label" x="40" y="220" text-anchor="middle">Juil.</text>
+              <text class="axis-label" x="145" y="220" text-anchor="middle">Août</text>
+              <text class="axis-label" x="250" y="220" text-anchor="middle">Sept.</text>
+              <text class="axis-label" x="355" y="220" text-anchor="middle">Oct.</text>
+              <text class="axis-label" x="460" y="220" text-anchor="middle">Nov.</text>
+              <text class="axis-label" x="565" y="220" text-anchor="middle">Déc.</text>
+            </svg>
+          </div>
+        </section>
+
+        <div class="side-stack">
+          <section class="panel next">
+            <div class="panel-head" style="margin-bottom:0">
+              <h2 class="panel-title">Prochain entretien</h2>
+              <span class="badge warm">Dans 12 j</span>
+            </div>
+            <div class="next-head">
+              <div class="next-icon">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14.6 6.4 3-3a3.4 3.4 0 0 1 4.8 4.8l-3 3"/><path d="M17.6 11.2 11.2 17.6a4 4 0 0 1-2.3 1.1l-4 .7.7-4a4 4 0 0 1 1.1-2.3l6.4-6.4a2.4 2.4 0 0 1 3.4 0l1.1 1.1a2.4 2.4 0 0 1 0 3.4Z"/></svg>
+              </div>
+              <div>
+                <div class="next-title">Vidange + filtre à huile</div>
+                <div class="next-sub">Yamaha MT-07 · 24 850 km</div>
+              </div>
+            </div>
+            <div>
+              <div class="bar"><span></span></div>
+              <div class="bar-meta"><span>24 850 km</span><span>Seuil 26 000 km</span></div>
+            </div>
+            <button class="btn btn-ghost" type="button" style="justify-content:center">Planifier l'entretien</button>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Mes motos</h2>
+              <span class="link">Gérer</span>
+            </div>
+            <div class="moto-row">
+              <span class="moto-dot"></span>
+              <div>
+                <div class="moto-name">Yamaha MT-07</div>
+                <div class="moto-meta">2021 · Essence</div>
+              </div>
+              <span class="moto-km">24 850 km</span>
+            </div>
+            <div class="moto-row">
+              <span class="moto-dot alt"></span>
+              <div>
+                <div class="moto-name">Honda CB500F</div>
+                <div class="moto-meta">2018 · Essence</div>
+              </div>
+              <span class="moto-km">41 200 km</span>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- table -->
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Dernières dépenses</h2>
+            <div class="panel-sub">5 mouvements · décembre 2026</div>
+          </div>
+          <a class="link" href="#">
+            Tout voir
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Dépense</th>
+                <th>Catégorie</th>
+                <th>Moto</th>
+                <th>Date</th>
+                <th style="text-align:right">Montant</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="exp-name">Plein d'essence</div><div class="exp-cat">TotalEnergies · A6</div></td>
+                <td><span class="badge warm">Essence</span></td>
+                <td class="muted">MT-07</td>
+                <td class="date">04 déc.</td>
+                <td class="amount">62,40 €</td>
+              </tr>
+              <tr>
+                <td><div class="exp-name">Assurance mensuelle</div><div class="exp-cat">AMV · tous risques</div></td>
+                <td><span class="badge">Assurance</span></td>
+                <td class="muted">MT-07</td>
+                <td class="date">01 déc.</td>
+                <td class="amount">38,90 €</td>
+              </tr>
+              <tr>
+                <td><div class="exp-name">Révision 25 000 km</div><div class="exp-cat">Garage Moto Lyon</div></td>
+                <td><span class="badge good">Entretien</span></td>
+                <td class="muted">MT-07</td>
+                <td class="date">27 nov.</td>
+                <td class="amount">120,00 €</td>
+              </tr>
+              <tr>
+                <td><div class="exp-name">Chaîne + pignon</div><div class="exp-cat">Dafy Moto</div></td>
+                <td><span class="badge violet">Pièces</span></td>
+                <td class="muted">CB500F</td>
+                <td class="date">21 nov.</td>
+                <td class="amount">45,20 €</td>
+              </tr>
+              <tr>
+                <td><div class="exp-name">Lavage haute pression</div><div class="exp-cat">Station Wash</div></td>
+                <td><span class="badge good">Entretien</span></td>
+                <td class="muted">CB500F</td>
+                <td class="date">18 nov.</td>
+                <td class="amount">12,00 €</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- ============ SWITCHER ============ -->
+<div class="switcher" role="tablist" aria-label="Direction visuelle">
+  <button type="button" role="tab" data-target="glass" aria-selected="true">Glassmorphism</button>
+  <button type="button" role="tab" data-target="liquid" aria-selected="false">Liquid Glass</button>
+  <button type="button" role="tab" data-target="spatial" aria-selected="false">Spatial UI</button>
+  <span class="divider" aria-hidden="true"></span>
+  <span class="fonts">Montserrat · Ubuntu</span>
+</div>
+
+<script>
+  const stage = document.getElementById('stage');
+  const tabs = Array.from(document.querySelectorAll('.switcher [data-target]'));
+
+  function apply(style) {
+    stage.dataset.style = style;
+    tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.target === style)));
+    if (history.replaceState) history.replaceState(null, '', '#' + style);
+  }
+
+  tabs.forEach(tab => tab.addEventListener('click', () => apply(tab.dataset.target)));
+
+  const fromHash = location.hash.replace('#', '');
+  if (['glass', 'liquid', 'spatial'].includes(fromHash)) apply(fromHash);
+
+  window.addEventListener('hashchange', () => {
+    const h = location.hash.replace('#', '');
+    if (['glass', 'liquid', 'spatial'].includes(h)) apply(h);
+  });
+</script>
+</body>
+</html>

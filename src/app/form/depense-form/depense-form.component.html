@@ -1,94 +1,94 @@
-<section class="p-6">
-  <h2 class="text-2xl text-blue-800 mb-6">{{ buttonLabel }} une dépense</h2>
+<section>
+  <h2 class="mb-6 font-heading text-2xl font-bold text-text">{{ buttonLabel }} une dépense</h2>
 
   <form (submit)="onSubmit(); $event.preventDefault()" class="space-y-4">
 
     <div>
-      <label for="montant" class="block text-sm font-medium text-blue-800 mb-1">Montant</label>
+      <label for="montant" class="field-label">Montant</label>
       <input
         id="montant"
         type="number"
         step="any"
-        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-150"
+        class="field"
         [formField]="form.montant"
       />
       @if (form.montant().touched() && form.montant().errors().length) {
-        <p class="text-red-500 text-sm mt-1">{{ form.montant().errors()[0].message }}</p>
+        <p class="mt-1 text-sm text-error">{{ form.montant().errors()[0].message }}</p>
       }
     </div>
 
     <div>
-      <label for="date" class="block text-sm font-medium text-blue-800 mb-1">Date de l'opération</label>
+      <label for="date" class="field-label">Date de l'opération</label>
       <input
         id="date"
         type="datetime-local"
-        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-150"
+        class="field"
         [formField]="form.date"
       />
       @if (form.date().touched() && form.date().errors().length) {
-        <p class="text-red-500 text-sm mt-1">{{ form.date().errors()[0].message }}</p>
+        <p class="mt-1 text-sm text-error">{{ form.date().errors()[0].message }}</p>
       }
     </div>
 
     <div>
-      <label for="kmParcouru" class="block text-sm font-medium text-blue-800 mb-1">Km parcouru</label>
+      <label for="kmParcouru" class="field-label">Km parcouru</label>
       <input
         id="kmParcouru"
         type="number"
         step="any"
-        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-150"
+        class="field"
         [formField]="form.kmParcouru"
       />
     </div>
 
     <div>
-      <label for="essenceConsomme" class="block text-sm font-medium text-blue-800 mb-1">Essence consommée</label>
+      <label for="essenceConsomme" class="field-label">Essence consommée</label>
       <input
         id="essenceConsomme"
         type="number"
         step="any"
-        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-150"
+        class="field"
         [formField]="form.essenceConsomme"
       />
     </div>
 
     <div>
-      <label for="essencePrice" class="block text-sm font-medium text-blue-800 mb-1">Prix de l'essence</label>
+      <label for="essencePrice" class="field-label">Prix de l'essence</label>
       <input
         id="essencePrice"
         type="number"
         step="any"
-        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-150"
+        class="field"
         [formField]="form.essencePrice"
       />
     </div>
 
     <div>
-      <label for="commentaire" class="block text-sm font-medium text-blue-800 mb-1">Commentaire</label>
+      <label for="commentaire" class="field-label">Commentaire</label>
       <input
         id="commentaire"
         type="text"
-        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-150"
+        class="field"
         [formField]="form.commentaire"
       />
     </div>
 
     <div>
-      <label for="kilometrage" class="block text-sm font-medium text-blue-800 mb-1">Kilométrage</label>
+      <label for="kilometrage" class="field-label">Kilométrage</label>
       <input
         id="kilometrage"
         type="number"
         step="any"
-        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-150"
+        class="field"
         [formField]="form.kilometrage"
       />
     </div>
 
     <div>
-      <label for="depenseType" class="block text-sm font-medium text-blue-800 mb-1">Type de dépense</label>
+      <label for="depenseType" class="field-label">Type de dépense</label>
       <select
         id="depenseType"
-        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-150"
+        class="field"
         [formField]="form.depenseType"
       >
         <option value="">Sélectionner un type</option>
@@ -97,28 +97,28 @@
         }
       </select>
       @if (form.depenseType().touched() && form.depenseType().errors().length) {
-        <p class="text-red-500 text-sm mt-1">{{ form.depenseType().errors()[0].message }}</p>
+        <p class="mt-1 text-sm text-error">{{ form.depenseType().errors()[0].message }}</p>
       }
     </div>
 
     @if (!form.autre_depense().hidden()) {
       <div>
-        <label for="autre_depense" class="block text-sm font-medium text-blue-800 mb-1">Autre dépense</label>
+        <label for="autre_depense" class="field-label">Autre dépense</label>
         <input
           id="autre_depense"
           type="text"
           placeholder="Nom du type de dépense"
-          class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-150"
+          class="field"
           [formField]="form.autre_depense"
         />
       </div>
     }
 
     <div>
-      <label for="moto" class="block text-sm font-medium text-blue-800 mb-1">Moto</label>
+      <label for="moto" class="field-label">Moto</label>
       <select
         id="moto"
-        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-150"
+        class="field"
         [formField]="form.moto"
       >
         <option value="">Sélectionner une moto</option>
@@ -127,7 +127,7 @@
         }
       </select>
       @if (form.moto().touched() && form.moto().errors().length) {
-        <p class="text-red-500 text-sm mt-1">{{ form.moto().errors()[0].message }}</p>
+        <p class="mt-1 text-sm text-error">{{ form.moto().errors()[0].message }}</p>
       }
     </div>
 
@@ -135,7 +135,7 @@
       <button
         type="button"
         (click)="cancelled.emit()"
-        class="px-6 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition duration-150 cursor-pointer"
+        class="btn-ghost rounded-xl px-6 py-2.5"
         title="Annuler"
       >
         Annuler
@@ -143,7 +143,7 @@
       <button
         type="submit"
         [disabled]="form().invalid()"
-        class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition duration-150 cursor-pointer disabled:opacity-50"
+        class="btn-primary rounded-xl px-6 py-2.5 disabled:opacity-50"
         title="{{ buttonLabel }}"
       >
         {{ buttonLabel }}

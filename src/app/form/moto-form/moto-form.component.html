@@ -1,39 +1,39 @@
-<section class="p-6">
-  <h2 class="text-2xl  text-blue-800 mb-6">{{ buttonLabel }} une moto</h2>
+<section>
+  <h2 class="mb-6 font-heading text-2xl font-bold text-text">{{ buttonLabel }} une moto</h2>
 
   <form (submit)="onSubmit(); $event.preventDefault()" class="space-y-4">
 
     <div>
-      <label for="marque" class="block text-sm font-medium text-blue-800 mb-1">Marque</label>
+      <label for="marque" class="field-label">Marque</label>
       <input
         id="marque"
         type="text"
-        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-150"
+        class="field"
         [formField]="form.marque"
       />
       @if (form.marque().touched() && form.marque().errors().length) {
-        <p class="text-red-500 text-sm mt-1">{{ form.marque().errors()[0].message }}</p>
+        <p class="mt-1 text-sm text-error">{{ form.marque().errors()[0].message }}</p>
       }
     </div>
 
     <div>
-      <label for="modele" class="block text-sm font-medium text-blue-800 mb-1">Modèle</label>
+      <label for="modele" class="field-label">Modèle</label>
       <input
         id="modele"
         type="text"
-        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-150"
+        class="field"
         [formField]="form.modele"
       />
       @if (form.modele().touched() && form.modele().errors().length) {
-        <p class="text-red-500 text-sm mt-1">{{ form.modele().errors()[0].message }}</p>
+        <p class="mt-1 text-sm text-error">{{ form.modele().errors()[0].message }}</p>
       }
     </div>
 
     <div>
-      <label for="year" class="block text-sm font-medium text-blue-800 mb-1">Année</label>
+      <label for="year" class="field-label">Année</label>
       <select
         id="year"
-        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-150"
+        class="field"
         [formField]="form.year"
       >
         <option value="0">Année</option>
@@ -47,7 +47,7 @@
       <button
         type="button"
         (click)="cancelled.emit()"
-        class="px-6 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition duration-150 cursor-pointer "
+        class="btn-ghost rounded-xl px-6 py-2.5"
         title="Annuler"
       >
         Annuler
@@ -55,7 +55,7 @@
       <button
         type="submit"
         [disabled]="form().invalid()"
-        class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition duration-150 cursor-pointer  disabled:opacity-50"
+        class="btn-primary rounded-xl px-6 py-2.5 disabled:opacity-50"
         title="{{ buttonLabel }}"
       >
         {{ buttonLabel }}

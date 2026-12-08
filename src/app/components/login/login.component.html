@@ -1,74 +1,76 @@
-<div class="min-h-screen flex items-center justify-center bg-blue-50 py-12 px-4">
+<div class="flex min-h-screen items-center justify-center px-4 py-12">
   @if (!isLoggedIn) {
-    <div class="w-full max-w-md bg-white rounded-2xl shadow-lg p-8">
-      <h2 class="text-2xl text-blue-800 text-center mb-6">{{ label }}</h2>
+    <div class="surface w-full max-w-md p-8">
+      <h2 class="mb-6 text-center font-heading text-3xl font-bold text-text">{{ label }}</h2>
       <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-5">
         <div>
-          <label for="username" class="block text-sm font-medium text-blue-800 mb-1">Adresse email</label>
+          <label for="username" class="field-label">Adresse email</label>
           <input type="email" id="username" formControlName="username"
-                 class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-colors duration-200" />
+                 class="field" />
           @if (!loginForm.get('username')?.valid && submitted) {
-            <p class="text-red-500 text-sm mt-1">{{ usernameErrorMessage }}</p>
+            <p class="mt-1 text-sm text-error">{{ usernameErrorMessage }}</p>
           }
         </div>
         <div>
-          <label for="password" class="block text-sm font-medium text-blue-800 mb-1">Mot de passe</label>
+          <label for="password" class="field-label">Mot de passe</label>
           <div class="relative">
             <input [type]="passwordFieldType" id="password" formControlName="password"
-                   class="w-full px-4 py-2.5 pr-12 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-colors duration-200" />
+                   class="field pr-12" />
             <button type="button" (click)="togglePasswordVisibility()"
-                    class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-blue-600 cursor-pointer transition-colors duration-200"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-text-muted transition-colors duration-200 hover:text-primary"
                     title="Afficher/masquer le mot de passe">
               <app-icon [name]="passwordFieldType === 'password' ? 'eye-off' : 'eye'" />
             </button>
           </div>
           @if (!loginForm.get('password')?.valid && submitted) {
-            <p class="text-red-500 text-sm mt-1">{{ passwordErrorMessage }}</p>
+            <p class="mt-1 text-sm text-error">{{ passwordErrorMessage }}</p>
           }
         </div>
         @if (isRegistration) {
           <div>
-            <label for="confirmPassword" class="block text-sm font-medium text-blue-800 mb-1">Confirmer le mot de passe</label>
+            <label for="confirmPassword" class="field-label">Confirmer le mot de passe</label>
             <div class="relative">
               <input [type]="passwordFieldType" id="confirmPassword" formControlName="confirmPassword"
-                     class="w-full px-4 py-2.5 pr-12 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-colors duration-200" />
+                     class="field pr-12" />
               <button type="button" (click)="togglePasswordVisibility()"
-                      class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-blue-600 cursor-pointer transition-colors duration-200"
+                      class="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-text-muted transition-colors duration-200 hover:text-primary"
                       title="Afficher/masquer le mot de passe">
                 <app-icon [name]="passwordFieldType === 'password' ? 'eye-off' : 'eye'" />
               </button>
             </div>
             @if (!loginForm.get('confirmPassword')?.value && submitted) {
-              <p class="text-red-500 text-sm mt-1">{{ confirmPasswordMissingErrorMessage }}</p>
+              <p class="mt-1 text-sm text-error">{{ confirmPasswordMissingErrorMessage }}</p>
             }
             @if (loginForm.get('confirmPassword')?.value && submitted && !isPasswordConfirmed) {
-              <p class="text-red-500 text-sm mt-1">{{ confirmPasswordErrorMessage }}</p>
+              <p class="mt-1 text-sm text-error">{{ confirmPasswordErrorMessage }}</p>
             }
           </div>
         }
         <button type="submit"
-                class="w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors duration-200 cursor-pointer">
+                class="btn-primary w-full rounded-2xl px-4 py-3">
           {{ label }}
         </button>
         @if (!isRegistration) {
-          <p class="text-center text-sm text-gray-600">
+          <p class="text-center text-sm text-text-muted">
             Vous n'avez pas encore de compte?
-            <a [routerLink]="['/register']" class="text-blue-600 hover:text-blue-800 underline font-medium">S'enregistrer</a>
+            <a [routerLink]="['/register']" class="font-medium text-primary underline transition-colors duration-200 hover:text-white">S'enregistrer</a>
           </p>
         }
       </form>
     </div>
   }
   @if (isLoginFailed) {
-    <div class="fixed bottom-4 right-4 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg shadow-lg" role="alert">
+    <div class="alert-error fixed bottom-4 right-4 px-4 py-3 shadow-2xl" role="alert">
       <p>La connexion a échoué: {{ error }}</p>
     </div>
   }
   @if (isLoggedIn) {
-    <div class="w-full max-w-md bg-white rounded-2xl shadow-lg p-8 text-center">
-      <div class="text-green-500 text-5xl mb-4">✓</div>
-      <p class="text-gray-700">Vous êtes connecté avec l'email <strong>{{ email }}</strong>.</p>
-      <p class="text-gray-500 mt-2">Vous allez être redirigé vers la page d'accueil.</p>
+    <div class="surface w-full max-w-md p-8 text-center">
+      <div class="mb-4 flex justify-center text-success">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-14 w-14"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>
+      </div>
+      <p class="text-text">Vous êtes connecté avec l'email <strong>{{ email }}</strong>.</p>
+      <p class="mt-2 text-text-muted">Vous allez être redirigé vers la page d'accueil.</p>
     </div>
   }
 </div>

@@ -6,17 +6,17 @@ import {IconComponent} from './icon.component';
   imports: [IconComponent],
   template: `
     <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 py-4 text-sm">
-      <span class="text-gray-500">
+      <span class="text-text-muted">
         Éléments {{ startItem() }} à {{ endItem() }} / {{ length() }}
       </span>
 
       <div class="flex items-center gap-2">
-        <label for="page-size" class="text-gray-500">Par page :</label>
+        <label for="page-size" class="whitespace-nowrap text-text-muted">Par page :</label>
         <select
           id="page-size"
           [value]="pageSize()"
           (change)="pageSizeChange.emit(+$any($event.target).value)"
-          class="px-2 py-1 border border-gray-300 rounded-lg text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+          class="field field-compact px-2 py-1 text-sm cursor-pointer"
         >
           <option [value]="5">5</option>
           <option [value]="10">10</option>
@@ -27,31 +27,31 @@ import {IconComponent} from './icon.component';
       <div class="flex items-center gap-1">
         <button (click)="changePage.emit(0)"
                 [disabled]="pageIndex() === 0"
-                class="p-1 rounded hover:bg-blue-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors duration-200 cursor-pointer"
+                class="rounded-lg p-1 transition-colors duration-200 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30 cursor-pointer"
                 type="button"
                 title="Première page">
           <app-icon name="double-chevron-left" />
         </button>
         <button (click)="changePage.emit(pageIndex() - 1)"
                 [disabled]="pageIndex() === 0"
-                class="p-1 rounded hover:bg-blue-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors duration-200 cursor-pointer"
+                class="rounded-lg p-1 transition-colors duration-200 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30 cursor-pointer"
                 type="button"
                 title="Page précédente">
           <app-icon name="chevron-left" />
         </button>
-        <span class="text-gray-600 font-medium mx-2">
+        <span class="mx-2 font-medium text-text/80">
           {{ pageIndex() + 1 }} / {{ totalPages() }}
         </span>
         <button (click)="changePage.emit(pageIndex() + 1)"
                 [disabled]="pageIndex() >= totalPages() - 1"
-                class="p-1 rounded hover:bg-blue-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors duration-200 cursor-pointer"
+                class="rounded-lg p-1 transition-colors duration-200 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30 cursor-pointer"
                 type="button"
                 title="Page suivante">
           <app-icon name="chevron-right" />
         </button>
         <button (click)="changePage.emit(totalPages() - 1)"
                 [disabled]="pageIndex() >= totalPages() - 1"
-                class="p-1 rounded hover:bg-blue-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors duration-200 cursor-pointer"
+                class="rounded-lg p-1 transition-colors duration-200 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30 cursor-pointer"
                 type="button"
                 title="Dernière page">
          <app-icon name="double-chevron-right" />

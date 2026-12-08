@@ -1,34 +1,34 @@
-<section class="p-6">
-  <h2 class="text-2xl text-blue-800 mb-6">{{ buttonLabel }} un entretien</h2>
+<section>
+  <h2 class="mb-6 font-heading text-2xl font-bold text-text">{{ buttonLabel }} un entretien</h2>
 
   <form (submit)="onSubmit(); $event.preventDefault()" class="space-y-4">
 
     <div>
-      <label for="kilometrage" class="block text-sm font-medium text-blue-800 mb-1">Kilométrage</label>
+      <label for="kilometrage" class="field-label">Kilométrage</label>
       <input
         id="kilometrage"
         type="number"
         step="any"
-        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-150"
+        class="field"
         [formField]="form.kilometrage"
       />
     </div>
 
     <div>
-      <label for="date" class="block text-sm font-medium text-blue-800 mb-1">Date de l'opération</label>
+      <label for="date" class="field-label">Date de l'opération</label>
       <input
         id="date"
         type="datetime-local"
-        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-150"
+        class="field"
         [formField]="form.date"
       />
       @if (form.date().touched() && form.date().errors().length) {
-        <p class="text-red-500 text-sm mt-1">{{ form.date().errors()[0].message }}</p>
+        <p class="mt-1 text-sm text-error">{{ form.date().errors()[0].message }}</p>
       }
     </div>
 
     <div>
-      <label class="block text-sm font-medium text-blue-800 mb-1">Graissage</label>
+      <label class="field-label">Graissage</label>
       <app-toggle
         [checked]="model().graissage"
         (changed)="model.update(m => ({...m, graissage: $event}))"
@@ -36,7 +36,7 @@
     </div>
 
     <div>
-      <label class="block text-sm font-medium text-blue-800 mb-1">Lavage</label>
+      <label class="field-label">Lavage</label>
       <app-toggle
         [checked]="model().lavage"
         (changed)="model.update(m => ({...m, lavage: $event}))"
@@ -44,32 +44,32 @@
     </div>
 
     <div>
-      <label for="pressionAv" class="block text-sm font-medium text-blue-800 mb-1">Pression avant</label>
+      <label for="pressionAv" class="field-label">Pression avant</label>
       <input
         id="pressionAv"
         type="number"
         step="any"
-        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-150"
+        class="field"
         [formField]="form.pressionAv"
       />
     </div>
 
     <div>
-      <label for="pressionAr" class="block text-sm font-medium text-blue-800 mb-1">Pression arrière</label>
+      <label for="pressionAr" class="field-label">Pression arrière</label>
       <input
         id="pressionAr"
         type="number"
         step="any"
-        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-150"
+        class="field"
         [formField]="form.pressionAr"
       />
     </div>
 
     <div>
-      <label for="moto" class="block text-sm font-medium text-blue-800 mb-1">Moto</label>
+      <label for="moto" class="field-label">Moto</label>
       <select
         id="moto"
-        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-150"
+        class="field"
         [formField]="form.moto"
       >
         <option value="">Sélectionner une moto</option>
@@ -78,7 +78,7 @@
         }
       </select>
       @if (form.moto().touched() && form.moto().errors().length) {
-        <p class="text-red-500 text-sm mt-1">{{ form.moto().errors()[0].message }}</p>
+        <p class="mt-1 text-sm text-error">{{ form.moto().errors()[0].message }}</p>
       }
     </div>
 
@@ -86,7 +86,7 @@
       <button
         type="button"
         (click)="cancelled.emit()"
-        class="px-6 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition duration-150 cursor-pointer "
+        class="btn-ghost rounded-xl px-6 py-2.5"
         title="Annuler"
       >
         Annuler
@@ -94,7 +94,7 @@
       <button
         type="submit"
         [disabled]="form().invalid()"
-        class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition duration-150 cursor-pointer  disabled:opacity-50"
+        class="btn-primary rounded-xl px-6 py-2.5 disabled:opacity-50"
         title="{{ buttonLabel }}"
       >
         {{ buttonLabel }}
