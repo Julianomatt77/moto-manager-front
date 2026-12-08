@@ -1,5 +1,5 @@
 import { Component, inject, ChangeDetectionStrategy, signal, computed } from '@angular/core';
-import { DatePipe } from '@angular/common';
+import {DatePipe, DecimalPipe} from '@angular/common';
 import { EntretiensService } from '../../services/entretiens/entretiens.service';
 import { StorageService } from '../../services/storage/storage.service';
 import { ExportService } from '../../services/export/export.service';
@@ -20,6 +20,7 @@ import { UploadPopupComponent } from '../../form/upload-popup/upload-popup.compo
     ConfirmationDialogComponent,
     EntretienFormComponent,
     UploadPopupComponent,
+    DecimalPipe,
   ],
   templateUrl: './entretien.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

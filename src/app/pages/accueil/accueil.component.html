@@ -1,40 +1,44 @@
-<section class="relative bg-linear-to-b from-bg to-white overflow-hidden">
-  <div class="absolute -top-40 -left-40 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
-  <div class="absolute -bottom-40 -right-40 w-120 h-120 bg-cta/5 rounded-full blur-3xl"></div>
+<section class="relative">
+  <div class="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full bg-primary/20 blur-3xl"></div>
+  <div class="pointer-events-none absolute -bottom-40 -right-40 h-120 w-120 rounded-full bg-cta/15 blur-3xl"></div>
 
-  <div class="relative max-w-6xl mx-auto px-4 pt-20 pb-12">
+  <div class="relative mx-auto max-w-6xl px-4 pb-16 pt-16">
     <div class="flex flex-col items-center text-center">
-      <img ngSrc="../../../assets/images/moto-manager.png"
-           class="mb-8 drop-shadow-lg"
-           alt="Moto Manager"
-           title="Moto Manager"
-           height="140"
-           width="140"
-           priority />
+      <div class="surface mb-8 rounded-[36px] p-3">
+        <img ngSrc="../../../assets/images/moto-manager.png"
+             class="h-28 w-28 rounded-[28px] object-contain drop-shadow-[0_0_28px_rgba(100,210,255,.45)]"
+             alt="Moto Manager"
+             title="Moto Manager"
+             height="140"
+             width="140"
+             priority />
+      </div>
 
-      <h1 class="font-heading text-5xl md:text-7xl font-bold text-primary mb-6">
+      <span class="pill pill-cyan mb-6">Dépenses · Entretiens · Kilométrage</span>
+
+      <h1 class="mb-6 bg-linear-to-r from-white via-primary to-secondary bg-clip-text font-heading text-5xl font-bold text-transparent md:text-7xl">
         Moto Manager
       </h1>
 
-      <p class="text-lg md:text-xl text-text-muted max-w-2xl mb-10 leading-relaxed">
-        Suivez vos dépenses et entretiens moto en toute simplicité
+      <p class="mb-10 max-w-2xl text-lg leading-relaxed text-text-muted md:text-xl">
+        Gestion de vos dépenses et entretiens moto en toute simplicité
       </p>
 
       @if (!isLoggedIn) {
-        <div class="flex flex-col sm:flex-row items-center gap-4">
+        <div class="flex flex-col items-center gap-4 sm:flex-row">
           <a [routerLink]="['/register']"
-             class="inline-flex items-center gap-2 font-body font-semibold text-white bg-cta hover:bg-cta-dark rounded-2xl px-8 py-4 text-lg shadow-lg hover:shadow-xl transition-all duration-200 cursor-pointer no-underline">
+             class="btn-cta rounded-2xl px-8 py-4 text-lg no-underline">
             <app-icon name="user" />
             Créer un compte
           </a>
           <a [routerLink]="['/login']"
-             class="inline-flex items-center gap-2 font-body font-semibold text-primary bg-white border-2 border-primary/20 hover:border-primary/40 rounded-2xl px-8 py-4 text-lg shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer no-underline">
+             class="btn-ghost rounded-2xl px-8 py-4 text-lg no-underline">
             Se connecter
           </a>
         </div>
       } @else {
         <a [routerLink]="['/depenses']"
-           class="inline-flex items-center gap-2 font-body font-semibold text-white bg-cta hover:bg-cta-dark rounded-2xl px-8 py-4 text-lg shadow-lg hover:shadow-xl transition-all duration-200 cursor-pointer no-underline">
+           class="btn-cta rounded-2xl px-8 py-4 text-lg no-underline">
           <app-icon name="euro" />
           Accéder au tableau de bord
         </a>
@@ -43,54 +47,54 @@
   </div>
 </section>
 
-<section class="py-16 bg-white">
-  <div class="max-w-6xl mx-auto px-4">
-    <div class="text-center mb-16">
-      <h2 class="font-heading text-3xl md:text-4xl font-bold text-primary mb-4">
+<section class="py-16">
+  <div class="mx-auto max-w-6xl px-4">
+    <div class="mb-16 text-center">
+      <h2 class="mb-4 font-heading text-3xl font-bold text-text md:text-4xl">
         Comment ça marche ?
       </h2>
-      <p class="text-text-muted text-lg max-w-xl mx-auto">
+      <p class="mx-auto max-w-xl text-lg text-text-muted">
         Tout ce dont vous avez besoin pour gérer l'entretien de vos motos
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-      <div class="group bg-bg rounded-2xl p-8 hover:shadow-xl transition-all duration-300 cursor-pointer">
-        <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300">
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+      <div class="surface surface-hover group p-8">
+        <div class="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/15 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-[#04121F]">
           <app-icon name="euro" />
         </div>
-        <h3 class="font-heading text-xl font-semibold text-primary mb-3">Suivi des dépenses</h3>
-        <p class="text-text-muted leading-relaxed">
+        <h3 class="mb-3 font-heading text-xl font-semibold text-text">Suivi des dépenses</h3>
+        <p class="leading-relaxed text-text-muted">
           Enregistrez toutes vos dépenses : essence, assurance, entretien, pièces détachées&hellip; Gardez une trace de chaque euro dépensé.
         </p>
       </div>
 
-      <div class="group bg-bg rounded-2xl p-8 hover:shadow-xl transition-all duration-300 cursor-pointer">
-        <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300">
+      <div class="surface surface-hover group p-8">
+        <div class="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/15 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-[#04121F]">
           <app-icon name="wrench" />
         </div>
-        <h3 class="font-heading text-xl font-semibold text-primary mb-3">Entretien régulier</h3>
-        <p class="text-text-muted leading-relaxed">
+        <h3 class="mb-3 font-heading text-xl font-semibold text-text">Entretien régulier</h3>
+        <p class="leading-relaxed text-text-muted">
           Planifiez et suivez les entretiens de vos motos : chaîne, pneus, vidange, lavage&hellip; Ne manquez aucun rendez-vous.
         </p>
       </div>
 
-      <div class="group bg-bg rounded-2xl p-8 hover:shadow-xl transition-all duration-300 cursor-pointer">
-        <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300">
+      <div class="surface surface-hover group p-8">
+        <div class="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-cta/15 text-cta transition-colors duration-300 group-hover:bg-cta group-hover:text-[#1C0F00]">
           <app-icon name="xlsx" />
         </div>
-        <h3 class="font-heading text-xl font-semibold text-primary mb-3">Import de données</h3>
-        <p class="text-text-muted leading-relaxed">
+        <h3 class="mb-3 font-heading text-xl font-semibold text-text">Import de données</h3>
+        <p class="leading-relaxed text-text-muted">
           Importez vos dépenses et entretiens depuis un fichier Excel grâce à notre template prêt à l'emploi.
         </p>
       </div>
 
-      <div class="group bg-bg rounded-2xl p-8 hover:shadow-xl transition-all duration-300 cursor-pointer">
-        <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300">
+      <div class="surface surface-hover group p-8">
+        <div class="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/15 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-[#04121F]">
           <app-icon name="moto" />
         </div>
-        <h3 class="font-heading text-xl font-semibold text-primary mb-3">Gestion du garage</h3>
-        <p class="text-text-muted leading-relaxed">
+        <h3 class="mb-3 font-heading text-xl font-semibold text-text">Gestion du garage</h3>
+        <p class="leading-relaxed text-text-muted">
           Gérez plusieurs motos et visualisez l'historique complet de chacune : dépenses, entretiens, kilométrage.
         </p>
       </div>
@@ -98,38 +102,64 @@
   </div>
 </section>
 
+<section class="py-8" aria-labelledby="presentation-titre">
+  <div class="mx-auto max-w-4xl px-4">
+    <h2 id="presentation-titre" class="mb-8 text-center font-heading text-3xl font-bold text-text md:text-4xl">
+      Moto Manager en vidéo
+    </h2>
+
+    <div class="surface overflow-hidden rounded-[28px] p-3">
+      <video class="aspect-video w-full rounded-2xl bg-black/40 object-contain"
+             controls
+             playsinline
+             preload="metadata"
+             aria-label="Vidéo de présentation de Moto Manager">
+        <source src="assets/presentation.webm" type="video/webm" />
+        Votre navigateur ne permet pas de lire cette vidéo.
+        <a href="assets/presentation.webm">Télécharger la vidéo</a>
+      </video>
+    </div>
+  </div>
+</section>
+
 @if (!isLoggedIn) {
-  <section class="py-16 bg-linear-to-b from-white to-bg">
-    <div class="max-w-4xl mx-auto px-4 text-center">
-      <h2 class="font-heading text-3xl md:text-4xl font-bold text-primary mb-6">
-        Prêt à simplifier la gestion de vos motos&nbsp;?
-      </h2>
-      <p class="text-text-muted text-lg mb-10 max-w-2xl mx-auto leading-relaxed">
-        Rejoignez Moto Manager et prenez le contrôle de vos dépenses et entretiens.
-      </p>
-      <a [routerLink]="['/register']"
-         class="inline-flex items-center gap-2 font-body font-semibold text-white bg-cta hover:bg-cta-dark rounded-2xl px-10 py-4 text-lg shadow-lg hover:shadow-xl transition-all duration-200 cursor-pointer no-underline">
-        <app-icon name="user" />
-        Commencer gratuitement
-      </a>
+  <section class="pb-16">
+    <div class="mx-auto max-w-4xl px-4">
+      <div class="surface relative overflow-hidden p-10 text-center md:p-14">
+        <div class="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-cta/20 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-primary/20 blur-3xl"></div>
+        <div class="relative">
+          <h2 class="mb-6 font-heading text-3xl font-bold text-text md:text-4xl">
+            Prêt à simplifier la gestion de vos motos&nbsp;?
+          </h2>
+          <p class="mx-auto mb-10 max-w-2xl text-lg leading-relaxed text-text-muted">
+            Rejoignez Moto Manager et prenez le contrôle de vos dépenses et entretiens.
+          </p>
+          <a [routerLink]="['/register']"
+             class="btn-cta rounded-2xl px-10 py-4 text-lg no-underline">
+            <app-icon name="user" />
+            Commencer gratuitement
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 }
 
-<footer class="bg-white border-t border-gray-100 py-8">
-  <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
+<footer class="border-t border-white/10 py-8">
+  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 md:flex-row">
     <div class="flex items-center gap-3">
-      <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-        <span class="text-white font-heading font-bold text-sm">M</span>
+      <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-linear-to-br from-primary to-primary-dark">
+        <span class="font-heading text-sm font-bold text-[#04121F]">M</span>
       </div>
-      <span class="font-heading text-sm text-primary/60">Moto Manager</span>
+      <span class="font-heading text-sm text-text/60">Moto Manager</span>
     </div>
     <div class="flex items-center gap-6">
       <a [routerLink]="['/cgu']"
-         class="text-sm text-text-muted hover:text-primary transition-colors duration-200 cursor-pointer no-underline">CGU</a>
+         class="text-sm text-text-muted no-underline transition-colors duration-200 hover:text-primary cursor-pointer">CGU</a>
       <a [routerLink]="['/contact']"
-         class="text-sm text-text-muted hover:text-primary transition-colors duration-200 cursor-pointer no-underline">Contact</a>
+         class="text-sm text-text-muted no-underline transition-colors duration-200 hover:text-primary cursor-pointer">Contact</a>
     </div>
-    <p class="text-sm text-primary/40">&copy; 2026 Moto Manager | <a href="https://occicode.fr/" target="_blank">OcciCode</a></p>
+    <p class="text-sm text-text/40">&copy; 2026 Moto Manager | <a href="https://occicode.fr/" target="_blank" class="transition-colors duration-200 hover:text-primary">OcciCode</a></p>
   </div>
 </footer>
