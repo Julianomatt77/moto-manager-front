@@ -4,6 +4,9 @@
   "newProjectRoot": "projects",
   "projects": {
     "moto-manager": {
+      "i18n": {
+        "sourceLocale": "fr"
+      },
       "projectType": "application",
       "schematics": {},
       "root": "",

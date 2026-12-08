@@ -9,8 +9,8 @@ import {Component, input, output, ChangeDetectionStrategy} from '@angular/core';
              [disabled]="disabled()"
              (change)="changed.emit(!checked())"
              class="sr-only peer" />
-      <div class="relative w-11 h-6 bg-gray-200 rounded-full peer peer-checked:bg-blue-600 peer-disabled:opacity-50 transition-colors duration-200">
-        <div class="absolute left-0.5 top-0.5 w-5 h-5 bg-white rounded-full shadow peer-checked:translate-x-5 transition-transform duration-200"></div>
+      <div class="relative h-6 w-11 rounded-full bg-white/15 transition-colors duration-200 peer peer-checked:bg-primary peer-disabled:opacity-50">
+        <div class="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow-md transition-transform duration-200 peer-checked:translate-x-5"></div>
       </div>
       <ng-content />
     </label>

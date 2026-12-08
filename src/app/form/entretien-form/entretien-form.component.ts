@@ -3,6 +3,7 @@ import { form, FormField, submit, required } from '@angular/forms/signals';
 import { EntretiensService } from '../../services/entretiens/entretiens.service';
 import { MotoService } from '../../services/moto/moto.service';
 import { ToggleComponent } from '../../shared/toggle.component';
+import {formatDate} from "@angular/common";
 
 @Component({
   selector: 'app-entretien-form',
@@ -41,7 +42,7 @@ export class EntretienFormComponent {
       pressionAv: ent?.pressionAv ?? 0,
       pressionAr: ent?.pressionAr ?? 0,
       kilometrage: ent?.kilometrage ?? 0,
-      date: ent ? new Date(ent.date).toISOString().substring(0, 16) : '',
+      date: this.toDateInput(ent?.date) || formatDate(new Date(), 'yyyy-MM-dd', 'fr-FR'),
       moto: ent?.moto?.id?.toString() ?? ent?.moto?.toString() ?? '',
     });
 
@@ -63,7 +64,7 @@ export class EntretienFormComponent {
         pressionAv: ent.pressionAv,
         pressionAr: ent.pressionAr,
         kilometrage: ent.kilometrage,
-        date: new Date(ent.date).toISOString().substring(0, 16),
+        date: this.toDateInput(ent.date),
         moto: ent.moto?.id?.toString() ?? ent.moto?.toString() ?? '',
       });
     }
@@ -71,12 +72,21 @@ export class EntretienFormComponent {
 
   onSubmit() {
     submit(this.form, async () => {
+      const data = { ...this.model(), date: this.toApiDate(this.model().date) };
       if (this.addOrEdit() === 'add') {
-        await this.entretiensService.save(this.model());
+        await this.entretiensService.save(data);
       } else {
-        await this.entretiensService.patch(this.editId, this.model());
+        await this.entretiensService.patch(this.editId, data);
       }
       this.saved.emit();
     });
+  }
+
+  private toDateInput(value: any): string {
+    return value ? String(value).slice(0, 10) : '';
+  }
+
+  private toApiDate(value: string): string | null {
+    return value ? `${value}T00:00:00` : null;
   }
 }

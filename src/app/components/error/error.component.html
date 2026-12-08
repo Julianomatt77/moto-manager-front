@@ -1,14 +1,14 @@
-<section class="min-h-screen flex flex-col items-center justify-center bg-bg px-4">
-  <div class="text-center max-w-md">
-    <h1 class="text-8xl font-bold text-primary mb-4">404</h1>
-    <h2 class="text-2xl font-semibold text-text mb-6">
+<section class="flex min-h-screen flex-col items-center justify-center px-4">
+  <div class="surface max-w-md p-10 text-center">
+    <h1 class="mb-4 font-heading text-8xl font-bold text-primary drop-shadow-[0_0_30px_rgba(100,210,255,.45)]">404</h1>
+    <h2 class="mb-6 font-heading text-2xl font-semibold text-text">
       Oups, cette page n'existe pas !
     </h2>
-    <p class="text-text/70 mb-8">
+    <p class="mb-8 text-text/70">
       La page que vous cherchez a été déplacée, supprimée ou n'existe plus.
     </p>
     <a [routerLink]="['']"
-       class="inline-flex items-center gap-2 font-medium text-white bg-primary hover:bg-secondary rounded-2xl px-8 py-3 transition-all duration-200 cursor-pointer no-underline">
+       class="btn-primary rounded-2xl px-8 py-3 no-underline">
       <app-icon name="home" />
       Retour à l'accueil
     </a>

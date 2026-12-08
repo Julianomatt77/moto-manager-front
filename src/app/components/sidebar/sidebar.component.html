@@ -1,110 +1,106 @@
-<div class="fixed left-0 top-0 h-full w-72 bg-white shadow-lg flex flex-col z-40 max-md:hidden">
-  <div class="p-6 border-b border-gray-100">
-    <a [routerLink]="['']" class="flex items-center gap-3 text-blue-700 hover:text-blue-900 transition-colors duration-200 cursor-pointer no-underline">
-      <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center">
-        <span class="text-white font-bold text-lg">M</span>
-      </div>
-      <span class="font-semibold text-lg">Moto Manager</span>
-    </a>
-  </div>
-  <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+<aside class="fixed inset-y-5 left-5 z-40 hidden w-[264px] flex-col rounded-[28px] border border-white/20 bg-white/10 p-5 shadow-[0_46px_100px_-46px_rgba(0,0,0,.85),inset_0_1px_0_rgba(255,255,255,.45)] backdrop-blur-2xl sidebar:flex">
+  <a [routerLink]="['']"
+     class="flex items-center gap-3 rounded-2xl px-2 pb-4 border-b border-white/10 no-underline transition-opacity duration-200 hover:opacity-90 cursor-pointer">
+    <span class="grid h-11 w-11 place-items-center rounded-2xl bg-linear-to-br from-primary to-primary-dark font-heading text-lg font-bold text-[#04121F] shadow-[0_12px_30px_-10px_rgba(100,210,255,.9),inset_0_1px_0_rgba(255,255,255,.5)]">M</span>
+    <span>
+      <span class="block font-heading text-[15px] font-bold leading-tight text-text">Moto Manager</span>
+      <span class="mt-0.5 block text-[10px] font-semibold uppercase tracking-[.14em] text-text-muted">Gestion moto</span>
+    </span>
+  </a>
+
+  <nav class="mt-4 flex flex-col gap-1" aria-label="Navigation principale">
+    <p class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[.14em] text-text-muted">Navigation</p>
     <a [routerLink]="['']"
        [routerLinkActiveOptions]="{ exact: true }"
-       class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-700 hover:bg-blue-50 transition-colors duration-200 cursor-pointer no-underline"
-       routerLinkActive="bg-blue-50 text-blue-900 font-medium">
-      <app-icon name="home" /> Accueil
+       routerLinkActive="nav-item-active"
+       class="nav-item no-underline">
+      <app-icon name="home" /> <span>Accueil</span>
     </a>
     @if (isLoggedIn()) {
       <a [routerLink]="['depenses']"
-         class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-700 hover:bg-blue-50 transition-colors duration-200 cursor-pointer no-underline"
-         routerLinkActive="bg-blue-50 text-blue-900 font-medium">
-        <app-icon name="euro" /> Dépenses
+         routerLinkActive="nav-item-active"
+         class="nav-item no-underline">
+        <app-icon name="euro" /> <span>Dépenses</span>
       </a>
       <a [routerLink]="['entretien']"
-         class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-700 hover:bg-blue-50 transition-colors duration-200 cursor-pointer no-underline"
-         routerLinkActive="bg-blue-50 text-blue-900 font-medium">
-        <app-icon name="wrench" /> Entretiens
+         routerLinkActive="nav-item-active"
+         class="nav-item no-underline">
+        <app-icon name="wrench" /> <span>Entretiens</span>
       </a>
       <a [routerLink]="['motos']"
-         class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-700 hover:bg-blue-50 transition-colors duration-200 cursor-pointer no-underline"
-         routerLinkActive="bg-blue-50 text-blue-900 font-medium">
-        <app-icon name="moto" /> Mes motos
+         routerLinkActive="nav-item-active"
+         class="nav-item no-underline">
+        <app-icon name="moto" /> <span>Mes motos</span>
       </a>
     }
   </nav>
-  <div class="p-4 border-t border-gray-100 space-y-1">
+
+  <div class="mt-auto flex flex-col gap-1 border-t border-white/10 pt-4">
+    <p class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[.14em] text-text-muted">Compte</p>
     <a [routerLink]="['cgu']"
-       class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-700 hover:bg-blue-50 transition-colors duration-200 cursor-pointer no-underline"
-       routerLinkActive="bg-blue-50 text-blue-900 font-medium">
-      <app-icon name="scale" /> CGU
+       routerLinkActive="nav-item-active"
+       class="nav-item no-underline">
+      <app-icon name="scale" /> <span>CGU</span>
     </a>
     <a [routerLink]="['contact']"
-       class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-700 hover:bg-blue-50 transition-colors duration-200 cursor-pointer no-underline"
-       routerLinkActive="bg-blue-50 text-blue-900 font-medium">
-      <app-icon name="mail" /> Contact
+       routerLinkActive="nav-item-active"
+       class="nav-item no-underline">
+      <app-icon name="mail" /> <span>Contact</span>
     </a>
     @if (!isLoggedIn()) {
       <a [routerLink]="['login']"
-         class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-700 hover:bg-blue-50 transition-colors duration-200 cursor-pointer no-underline"
-         routerLinkActive="bg-blue-50 text-blue-900 font-medium">
-        <app-icon name="user" /> Connexion
+         routerLinkActive="nav-item-active"
+         class="nav-item no-underline">
+        <app-icon name="user" /> <span>Connexion</span>
       </a>
     }
     @if (isLoggedIn()) {
-      <button (click)="logout()"
-              class="flex items-center gap-3 px-4 py-3 rounded-xl text-red-600 hover:bg-red-50 transition-colors duration-200 cursor-pointer w-full text-left">
-        <app-icon name="user-off" /> Déconnexion
+      <button (click)="logout()" class="nav-item nav-item-danger" type="button">
+        <app-icon name="user-off" /> <span>Déconnexion</span>
       </button>
     }
   </div>
-</div>
+</aside>
 
 <!-- Mobile hamburger -->
-<div class="md:hidden fixed top-4 left-4 z-50">
+<div class="fixed left-4 top-4 z-50 sidebar:hidden">
   <button (click)="toggleMenu()"
-          class="p-2 bg-white rounded-xl shadow-lg cursor-pointer transition-colors duration-200 hover:bg-blue-50"
+          class="grid h-11 w-11 place-items-center rounded-2xl border border-white/20 bg-white/10 text-text shadow-[0_16px_40px_-16px_rgba(0,0,0,.9),inset_0_1px_0_rgba(255,255,255,.4)] backdrop-blur-xl cursor-pointer transition-colors duration-200 hover:bg-white/20"
           type="button" title="Menu">
     <app-icon [name]="isMenuOpen ? 'close' : 'menu'" />
   </button>
 </div>
 
 @if (isMenuOpen) {
-  <div class="md:hidden fixed inset-0 z-40">
-    <div class="fixed inset-0 bg-black/40 backdrop-blur-sm" (click)="toggleMenu()"></div>
-    <div class="fixed left-0 top-0 h-full w-72 bg-white shadow-xl flex flex-col z-50">
-      <div class="p-6 border-b border-gray-100">
-        <span class="font-semibold text-lg text-blue-800 ml-10">Menu</span>
+  <div class="fixed inset-0 z-50 sidebar:hidden">
+    <div class="fixed inset-0 bg-black/60 backdrop-blur-sm" (click)="toggleMenu()"></div>
+    <div class="fixed bottom-5 left-5 top-5 flex w-[min(280px,80vw)] flex-col rounded-[28px] border border-white/20 bg-[#0A1424]/90 p-5 shadow-2xl backdrop-blur-2xl">
+      <div class="flex items-center gap-3 border-b border-white/10 px-2 pb-4">
+        <span class="grid h-10 w-10 place-items-center rounded-xl bg-linear-to-br from-primary to-primary-dark font-heading text-base font-bold text-[#04121F]">M</span>
+        <span class="flex-1 font-heading text-base font-bold text-text">Moto Manager</span>
+        <button (click)="toggleMenu()"
+                class="grid h-8 w-8 place-items-center rounded-full text-text-muted transition-colors duration-200 hover:bg-white/10 hover:text-text cursor-pointer"
+                type="button" title="Fermer le menu">
+          <app-icon name="close" />
+        </button>
       </div>
-      <nav class="flex-1 p-4 space-y-1 overflow-y-auto" (click)="toggleMenu()">
-        <a [routerLink]="['']" class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-700 hover:bg-blue-50 transition-colors duration-200 cursor-pointer no-underline">
-          <app-icon name="home" /> Accueil
-        </a>
+      <nav class="mt-4 flex flex-1 flex-col gap-1 overflow-y-auto" (click)="toggleMenu()">
+        <a [routerLink]="['']" routerLinkActive="nav-item-active" [routerLinkActiveOptions]="{ exact: true }" class="nav-item no-underline"><app-icon name="home" /> <span>Accueil</span></a>
         @if (isLoggedIn()) {
-          <a [routerLink]="['depenses']" class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-700 hover:bg-blue-50 transition-colors duration-200 cursor-pointer no-underline">
-            <app-icon name="euro" /> Dépenses
-          </a>
-          <a [routerLink]="['entretien']" class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-700 hover:bg-blue-50 transition-colors duration-200 cursor-pointer no-underline">
-            <app-icon name="wrench" /> Entretiens
-          </a>
-          <a [routerLink]="['motos']" class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-700 hover:bg-blue-50 transition-colors duration-200 cursor-pointer no-underline">
-            <app-icon name="moto" /> Mes motos
-          </a>
+          <a [routerLink]="['depenses']" routerLinkActive="nav-item-active" class="nav-item no-underline"><app-icon name="euro" /> <span>Dépenses</span></a>
+          <a [routerLink]="['entretien']" routerLinkActive="nav-item-active" class="nav-item no-underline"><app-icon name="wrench" /> <span>Entretiens</span></a>
+          <a [routerLink]="['motos']" routerLinkActive="nav-item-active" class="nav-item no-underline"><app-icon name="moto" /> <span>Mes motos</span></a>
         }
       </nav>
-      <div class="p-4 border-t border-gray-100 space-y-1" (click)="toggleMenu()">
-        <a [routerLink]="['cgu']" class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-700 hover:bg-blue-50 transition-colors duration-200 cursor-pointer no-underline">
-          <app-icon name="scale" /> CGU</a>
-        <a [routerLink]="['contact']" class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-700 hover:bg-blue-50 transition-colors duration-200 cursor-pointer no-underline">
-          <app-icon name="mail" /> Contact
-        </a>
+      <div class="flex flex-col gap-1 border-t border-white/10 pt-4" (click)="toggleMenu()">
+        <a [routerLink]="['cgu']" routerLinkActive="nav-item-active" class="nav-item no-underline"><app-icon name="scale" /> <span>CGU</span></a>
+        <a [routerLink]="['contact']" routerLinkActive="nav-item-active" class="nav-item no-underline"><app-icon name="mail" /> <span>Contact</span></a>
         @if (!isLoggedIn()) {
-          <a [routerLink]="['login']" class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-700 hover:bg-blue-50 transition-colors duration-200 cursor-pointer no-underline">
-            <app-icon name="user" /> Connexion
-          </a>
+          <a [routerLink]="['login']" routerLinkActive="nav-item-active" class="nav-item no-underline"><app-icon name="user" /> <span>Connexion</span></a>
         }
         @if (isLoggedIn()) {
-          <button (click)="logout()" class="flex items-center gap-3 px-4 py-3 rounded-xl text-red-600 hover:bg-red-50 transition-colors duration-200 cursor-pointer w-full text-left">
-            <app-icon name="user-off" /> Déconnexion
+          <button (click)="logout()" class="nav-item nav-item-danger" type="button">
+            <app-icon name="user-off" /> <span>Déconnexion</span>
           </button>
         }
       </div>

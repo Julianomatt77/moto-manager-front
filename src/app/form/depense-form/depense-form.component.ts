@@ -3,6 +3,7 @@ import { form, FormField, submit, required, hidden } from '@angular/forms/signal
 import { DepensesService } from '../../services/depenses/depenses.service';
 import { DepensesTypeService } from '../../services/depensesType/depenses-type.service';
 import { MotoService } from '../../services/moto/moto.service';
+import {formatDate} from "@angular/common";
 
 @Component({
   selector: 'app-depense-form',
@@ -51,7 +52,7 @@ export class DepenseFormComponent {
       essencePrice: dep?.essencePrice ?? 0,
       commentaire: dep?.commentaire ?? '',
       kilometrage: dep?.kilometrage ?? 0,
-      date: dep ? new Date(dep.date).toISOString().substring(0, 16) : '',
+      date: this.toDateInput(dep?.date) || formatDate(new Date(), 'yyyy-MM-dd', 'fr-FR'),
       depenseType: dep?.depenseType?.id?.toString() ?? dep?.depenseType?.toString() ?? '',
       autre_depense: '',
       moto: dep?.moto?.id?.toString() ?? dep?.moto?.toString() ?? '',
@@ -79,7 +80,7 @@ export class DepenseFormComponent {
         essencePrice: dep.essencePrice,
         commentaire: dep.commentaire,
         kilometrage: dep.kilometrage,
-        date: new Date(dep.date).toISOString().substring(0, 16),
+        date: this.toDateInput(dep.date),
         depenseType: dep.depenseType?.id?.toString() ?? dep.depenseType?.toString() ?? '',
         autre_depense: '',
         moto: dep.moto?.id?.toString() ?? dep.moto?.toString() ?? '',
@@ -90,7 +91,7 @@ export class DepenseFormComponent {
   async onSubmit() {
     submit(this.form, async () => {
       const { autre_depense, ...data } = this.model();
-      let finalData: any = { ...data };
+      let finalData: any = { ...data, date: this.toApiDate(data.date) };
 
       if (data.depenseType === '0' && autre_depense) {
         const newType = await this.depensesTypeService.save(autre_depense);
@@ -104,5 +105,13 @@ export class DepenseFormComponent {
       }
       this.saved.emit();
     });
+  }
+
+  private toDateInput(value: any): string {
+    return value ? String(value).slice(0, 10) : '';
+  }
+
+  private toApiDate(value: string): string | null {
+    return value ? `${value}T00:00:00` : null;
   }
 }
