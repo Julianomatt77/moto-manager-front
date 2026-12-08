@@ -1,10 +1,11 @@
 <section>
-  <h2 class="mb-6 font-heading text-2xl font-bold text-text">{{ buttonLabel }} une dépense</h2>
+  <h2 class="mb-1 font-heading text-2xl font-bold text-text">{{ buttonLabel }} une dépense</h2>
+  <p class="mb-6 text-xs text-text-muted"><span class="required-mark">*</span> Champs obligatoires</p>
 
   <form (submit)="onSubmit(); $event.preventDefault()" class="space-y-4">
 
     <div>
-      <label for="montant" class="field-label">Montant</label>
+      <label for="montant" class="field-label">Montant <span class="required-mark">*</span></label>
       <input
         id="montant"
         type="number"
@@ -18,16 +19,74 @@
     </div>
 
     <div>
-      <label for="date" class="field-label">Date de l'opération</label>
+      <label for="date" class="field-label">Date de l'opération <span class="required-mark">*</span></label>
       <input
         id="date"
-        type="datetime-local"
+        type="date"
         class="field"
         [formField]="form.date"
       />
       @if (form.date().touched() && form.date().errors().length) {
         <p class="mt-1 text-sm text-error">{{ form.date().errors()[0].message }}</p>
       }
+    </div>
+
+    <div>
+      <label for="depenseType" class="field-label">Type de dépense <span class="required-mark">*</span></label>
+      <select
+        id="depenseType"
+        class="field"
+        [formField]="form.depenseType"
+      >
+        <option value="">Sélectionner un type</option>
+        @for (type of depensesType(); track type.id) {
+          <option [value]="type.id">{{ type.name }}</option>
+        }
+      </select>
+      @if (form.depenseType().touched() && form.depenseType().errors().length) {
+        <p class="mt-1 text-sm text-error">{{ form.depenseType().errors()[0].message }}</p>
+      }
+    </div>
+
+    @if (!form.autre_depense().hidden()) {
+      <div>
+        <label for="autre_depense" class="field-label">Autre dépense</label>
+        <input
+          id="autre_depense"
+          type="text"
+          placeholder="Nom du type de dépense"
+          class="field"
+          [formField]="form.autre_depense"
+        />
+      </div>
+    }
+
+    <div>
+      <label for="moto" class="field-label">Moto <span class="required-mark">*</span></label>
+      <select
+        id="moto"
+        class="field"
+        [formField]="form.moto"
+      >
+        <option value="">Sélectionner une moto</option>
+        @for (moto of motoList(); track moto.id) {
+          <option [value]="moto.id">{{ moto.name }}</option>
+        }
+      </select>
+      @if (form.moto().touched() && form.moto().errors().length) {
+        <p class="mt-1 text-sm text-error">{{ form.moto().errors()[0].message }}</p>
+      }
+    </div>
+
+    <div>
+      <label for="kilometrage" class="field-label">Kilométrage</label>
+      <input
+        id="kilometrage"
+        type="number"
+        step="any"
+        class="field"
+        [formField]="form.kilometrage"
+      />
     </div>
 
     <div>
@@ -71,64 +130,6 @@
         class="field"
         [formField]="form.commentaire"
       />
-    </div>
-
-    <div>
-      <label for="kilometrage" class="field-label">Kilométrage</label>
-      <input
-        id="kilometrage"
-        type="number"
-        step="any"
-        class="field"
-        [formField]="form.kilometrage"
-      />
-    </div>
-
-    <div>
-      <label for="depenseType" class="field-label">Type de dépense</label>
-      <select
-        id="depenseType"
-        class="field"
-        [formField]="form.depenseType"
-      >
-        <option value="">Sélectionner un type</option>
-        @for (type of depensesType(); track type.id) {
-          <option [value]="type.id">{{ type.name }}</option>
-        }
-      </select>
-      @if (form.depenseType().touched() && form.depenseType().errors().length) {
-        <p class="mt-1 text-sm text-error">{{ form.depenseType().errors()[0].message }}</p>
-      }
-    </div>
-
-    @if (!form.autre_depense().hidden()) {
-      <div>
-        <label for="autre_depense" class="field-label">Autre dépense</label>
-        <input
-          id="autre_depense"
-          type="text"
-          placeholder="Nom du type de dépense"
-          class="field"
-          [formField]="form.autre_depense"
-        />
-      </div>
-    }
-
-    <div>
-      <label for="moto" class="field-label">Moto</label>
-      <select
-        id="moto"
-        class="field"
-        [formField]="form.moto"
-      >
-        <option value="">Sélectionner une moto</option>
-        @for (moto of motoList(); track moto.id) {
-          <option [value]="moto.id">{{ moto.name }}</option>
-        }
-      </select>
-      @if (form.moto().touched() && form.moto().errors().length) {
-        <p class="mt-1 text-sm text-error">{{ form.moto().errors()[0].message }}</p>
-      }
     </div>
 
     <div class="flex gap-4 pt-4">

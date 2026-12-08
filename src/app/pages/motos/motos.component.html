@@ -51,11 +51,11 @@
               </div>
               <div class="flex justify-between text-sm">
                 <span class="text-text-muted">Dernier graissage</span>
-                <span class="font-semibold text-text">{{ moto.dateLastGraissage ?? '–' }} jours</span>
+                <span class="font-semibold text-text">{{ moto.dateLastGraissage !== null && moto.dateLastGraissage !== undefined ? (moto.dateLastGraissage + ' jours') : '–' }}</span>
               </div>
               <div class="flex justify-between text-sm">
                 <span class="text-text-muted">Dernière pression</span>
-                <span class="font-semibold text-text">{{ moto.dateLastPression ?? '–' }} jours</span>
+                <span class="font-semibold text-text">{{ moto.dateLastPression !== null && moto.dateLastPression !== undefined ? (moto.dateLastPression + ' jours') : '–' }}</span>
               </div>
             </div>
 
@@ -86,23 +86,20 @@
       <h2 class="mb-4 font-heading text-xl font-bold text-text">Motos supprimées</h2>
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         @for (moto of deactivatedMotos(); track moto.id) {
-          <div class="surface p-6 opacity-75 transition-opacity duration-200 hover:opacity-100">
-            <div class="flex flex-wrap items-center justify-between gap-4">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="pill pill-cyan">{{ moto.marque }}</span>
-                <span class="pill pill-cyan">{{ moto.modele }}</span>
-                @if (moto.year) {
-                  <span class="pill pill-violet">{{ moto.year }}</span>
-                }
-              </div>
-              <button
-                (click)="reactivateMoto(moto)"
-                class="btn-soft rounded-xl px-3 py-1.5 text-sm"
-                type="button"
-                title="Réactiver {{ moto.marque }} {{ moto.modele }}">
-                Réactiver
-              </button>
-            </div>
+          <div class="surface flex items-center justify-between gap-4 p-5 opacity-75 transition-opacity duration-200 hover:opacity-100">
+            <p class="min-w-0 text-sm text-text-muted">
+              <span class="font-medium text-text">{{ moto.marque }}</span> {{ moto.modele }}
+              @if (moto.year) {
+                <span class="whitespace-nowrap text-text-muted">· {{ moto.year }}</span>
+              }
+            </p>
+            <button
+              (click)="reactivateMoto(moto)"
+              class="btn-soft shrink-0 rounded-xl px-3 py-1.5 text-sm"
+              type="button"
+              title="Réactiver {{ moto.marque }} {{ moto.modele }}">
+              Réactiver
+            </button>
           </div>
         } @empty {
           <div class="col-span-full py-8 text-center">

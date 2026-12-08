@@ -267,6 +267,89 @@ input[type="date"].field::-webkit-calendar-picker-indicator {
 .pill-red { background: rgba(248, 113, 113, .16); color: #FCA5A5; }
 
 /* ============================================================
+   Tableaux de données
+   ============================================================ */
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .875rem;
+}
+
+.data-table thead th {
+  padding: .35rem .75rem .8rem;
+  text-align: left;
+  font-size: .625rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.data-table thead th:first-child { padding-left: 1.15rem; }
+.data-table thead th:last-child { padding-right: 1.15rem; text-align: right; }
+.data-table thead th.text-right,
+.data-table tbody td.text-right { text-align: right; }
+
+.data-table tbody td {
+  padding: .85rem .75rem;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  vertical-align: middle;
+}
+
+.data-table tbody td:first-child { padding-left: 1.15rem; }
+.data-table tbody td:last-child { padding-right: 1.15rem; text-align: right; }
+
+.data-table tbody tr:first-child td { border-top: 0; }
+.data-table tbody tr { transition: background-color .2s ease; }
+.data-table tbody tr:hover { background: rgba(255, 255, 255, .05); }
+
+.data-table .cell-title {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.data-table .cell-sub {
+  margin-top: .15rem;
+  font-size: .75rem;
+  color: var(--color-text-muted);
+}
+
+.data-table .cell-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.data-table .cell-amount {
+  font-weight: 600;
+  color: #FFC16B;
+  font-variant-numeric: tabular-nums;
+}
+
+.table-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+}
+
+.table-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .45rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+.required-mark {
+  color: var(--color-cta);
+  font-weight: 600;
+}
+
+/* ============================================================
    Navigation latérale
    ============================================================ */
 

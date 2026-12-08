@@ -10,12 +10,12 @@
 
     <div class="mb-6 flex flex-wrap gap-3">
       <button (click)="openAddDialog()"
-              class="btn-primary rounded-2xl px-4 py-2.5 text-sm">
+              class="btn-cta rounded-2xl px-4 py-2.5 text-sm">
         <app-icon name="plus" />
         <span>Ajouter</span>
       </button>
       <button (click)="openUploadDialog()"
-              class="btn-cta rounded-2xl px-4 py-2.5 text-sm">
+              class="btn-primary rounded-2xl px-4 py-2.5 text-sm">
         <app-icon name="upload" />
         <span>Importer</span>
       </button>
@@ -41,56 +41,82 @@
         (changePage)="onPageChange($event)"
         (pageSizeChange)="onPageSizeChange($event)"
       />
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        @for (entretien of paginatedEntretiens(); track entretien.id) {
-          <div class="surface surface-hover flex flex-col p-6">
-            <div class="mb-3 flex items-center justify-between gap-2">
-              <span class="text-sm font-medium text-primary">
-                {{ entretien.date | date: 'dd/MM/y' }}
-              </span>
-              <span class="pill pill-cyan">
-                {{ entretien.moto?.modele ?? entretien.moto }}
-              </span>
-            </div>
 
-            <div class="mb-4 space-y-1 text-sm text-text-muted">
-              <p>Kilométrage : <span class="font-semibold text-text">{{ entretien.kilometrage }} Km</span></p>
-              @if (entretien.pressionAv) {
-                <p>Pression AV : <span class="font-semibold text-text">{{ entretien.pressionAv }}</span></p>
-              }
-              @if (entretien.pressionAr) {
-                <p>Pression AR : <span class="font-semibold text-text">{{ entretien.pressionAr }}</span></p>
-              }
-            </div>
-
-            <div class="mb-4 flex flex-wrap gap-2">
-              @if (entretien.graissage) {
-                <span class="pill pill-amber">Graissage</span>
-              }
-              @if (entretien.lavage) {
-                <span class="pill pill-cyan">Lavage</span>
-              }
-            </div>
-
-            <div class="mt-auto flex flex-wrap justify-end gap-2 border-t border-white/10 pt-3">
-              <button (click)="openEditDialog(entretien)"
-                      class="rounded-xl p-2 text-primary transition-colors duration-200 hover:bg-white/10 cursor-pointer"
-                      title="Éditer">
-                <app-icon name="edit" />
-              </button>
-              <button (click)="openDeleteConfirmation(entretien)"
-                      class="rounded-xl p-2 text-error transition-colors duration-200 hover:bg-red-400/15 cursor-pointer"
-                      title="Supprimer">
-                <app-icon name="delete" />
-              </button>
-            </div>
+      @if (paginatedEntretiens().length > 0) {
+        <div class="surface overflow-hidden py-2">
+          <div class="overflow-x-auto">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Moto</th>
+                  <th class="text-right">Kilométrage</th>
+                  <th>Pressions</th>
+                  <th>Entretien</th>
+                  <th><span class="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (entretien of paginatedEntretiens(); track entretien.id) {
+                  <tr>
+                    <td data-label="Date" class="whitespace-nowrap text-text">{{ entretien.date | date: 'dd/MM/y' }}</td>
+                    <td data-label="Moto">
+                      <span class="pill pill-cyan">
+                        {{ entretien.moto?.modele ?? entretien.moto }}
+                      </span>
+                    </td>
+                    <td data-label="Kilométrage" class="cell-num">
+                      {{ entretien.kilometrage ? (entretien.kilometrage | number:"1.0-0") + ' km' : '–' }}
+                    </td>
+                    <td data-label="Pressions" class="whitespace-nowrap text-text-muted">
+                      @if (entretien.pressionAv || entretien.pressionAr) {
+                        @if (entretien.pressionAv) { AV {{ entretien.pressionAv | number:"1.0-1"}} }
+                        @if (entretien.pressionAv && entretien.pressionAr) { · }
+                        @if (entretien.pressionAr) { AR {{ entretien.pressionAr | number:"1.0-1"}} }
+                      } @else {
+                        –
+                      }
+                    </td>
+                    <td data-label="Entretien">
+                      <div class="flex flex-wrap gap-2">
+                        @if (entretien.graissage) {
+                          <span class="pill pill-amber">Graissage</span>
+                        }
+                        @if (entretien.lavage) {
+                          <span class="pill pill-cyan">Lavage</span>
+                        }
+                        @if (!entretien.graissage && !entretien.lavage) {
+                          <span class="text-text-muted">–</span>
+                        }
+                      </div>
+                    </td>
+                    <td class="cell-actions">
+                      <div class="table-actions">
+                        <button (click)="openEditDialog(entretien)"
+                                class="text-primary hover:bg-white/10"
+                                type="button"
+                                title="Éditer">
+                          <app-icon name="edit" />
+                        </button>
+                        <button (click)="openDeleteConfirmation(entretien)"
+                                class="text-error hover:bg-red-400/15"
+                                type="button"
+                                title="Supprimer">
+                          <app-icon name="delete" />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
           </div>
-        } @empty {
-          <div class="col-span-full py-16 text-center text-text-muted">
-            Vous n'avez aucun entretien
-          </div>
-        }
-      </div>
+        </div>
+      } @else {
+        <div class="py-16 text-center text-text-muted">
+          Vous n'avez aucun entretien
+        </div>
+      }
 
       <app-paginator
         [length]="entretiens().length"
