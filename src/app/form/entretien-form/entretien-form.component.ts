@@ -3,6 +3,7 @@ import { form, FormField, submit, required } from '@angular/forms/signals';
 import { EntretiensService } from '../../services/entretiens/entretiens.service';
 import { MotoService } from '../../services/moto/moto.service';
 import { ToggleComponent } from '../../shared/toggle.component';
+import {formatDate} from "@angular/common";
 
 @Component({
   selector: 'app-entretien-form',
@@ -41,7 +42,7 @@ export class EntretienFormComponent {
       pressionAv: ent?.pressionAv ?? 0,
       pressionAr: ent?.pressionAr ?? 0,
       kilometrage: ent?.kilometrage ?? 0,
-      date: this.toDateInput(ent?.date),
+      date: this.toDateInput(ent?.date) || formatDate(new Date(), 'yyyy-MM-dd', 'fr-FR'),
       moto: ent?.moto?.id?.toString() ?? ent?.moto?.toString() ?? '',
     });
 

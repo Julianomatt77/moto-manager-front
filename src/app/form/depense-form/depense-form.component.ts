@@ -3,6 +3,7 @@ import { form, FormField, submit, required, hidden } from '@angular/forms/signal
 import { DepensesService } from '../../services/depenses/depenses.service';
 import { DepensesTypeService } from '../../services/depensesType/depenses-type.service';
 import { MotoService } from '../../services/moto/moto.service';
+import {formatDate} from "@angular/common";
 
 @Component({
   selector: 'app-depense-form',
@@ -51,7 +52,7 @@ export class DepenseFormComponent {
       essencePrice: dep?.essencePrice ?? 0,
       commentaire: dep?.commentaire ?? '',
       kilometrage: dep?.kilometrage ?? 0,
-      date: this.toDateInput(dep?.date),
+      date: this.toDateInput(dep?.date) || formatDate(new Date(), 'yyyy-MM-dd', 'fr-FR'),
       depenseType: dep?.depenseType?.id?.toString() ?? dep?.depenseType?.toString() ?? '',
       autre_depense: '',
       moto: dep?.moto?.id?.toString() ?? dep?.moto?.toString() ?? '',
