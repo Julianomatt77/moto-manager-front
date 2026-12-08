@@ -16,6 +16,7 @@
   --color-success: #7DECC0;
   --font-heading: 'Montserrat', sans-serif;
   --font-body: 'Ubuntu', sans-serif;
+  --breakpoint-sidebar: 950px;
 }
 
 html {
@@ -418,5 +419,83 @@ input[type="date"].field::-webkit-calendar-picker-indicator {
   *::after {
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;
+  }
+}
+
+/* Tableaux en cartes sur mobile */
+@media (max-width: 767px) {
+  .surface:has(.data-table) {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .data-table,
+  .data-table tbody {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .data-table thead {
+    display: none;
+  }
+
+  .data-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    padding: 1rem;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: 1rem;
+    background: rgb(255 255 255 / 0.05);
+  }
+
+  .data-table tbody td {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .data-table tbody td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+
+  /* En-tête de carte, montant et actions sur toute la largeur */
+  .data-table tbody td:first-child,
+  .data-table tbody td.cell-amount,
+  .data-table tbody td.cell-actions {
+    grid-column: 1 / -1;
+  }
+
+  .data-table tbody td:first-child::before {
+    display: none;
+  }
+
+  .data-table .table-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgb(255 255 255 / 0.1);
+  }
+
+  .data-table .table-actions button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.75rem;
   }
 }

@@ -1,4 +1,4 @@
-<aside class="fixed inset-y-5 left-5 z-40 hidden w-[264px] flex-col rounded-[28px] border border-white/20 bg-white/10 p-5 shadow-[0_46px_100px_-46px_rgba(0,0,0,.85),inset_0_1px_0_rgba(255,255,255,.45)] backdrop-blur-2xl md:flex">
+<aside class="fixed inset-y-5 left-5 z-40 hidden w-[264px] flex-col rounded-[28px] border border-white/20 bg-white/10 p-5 shadow-[0_46px_100px_-46px_rgba(0,0,0,.85),inset_0_1px_0_rgba(255,255,255,.45)] backdrop-blur-2xl sidebar:flex">
   <a [routerLink]="['']"
      class="flex items-center gap-3 rounded-2xl px-2 pb-4 border-b border-white/10 no-underline transition-opacity duration-200 hover:opacity-90 cursor-pointer">
     <span class="grid h-11 w-11 place-items-center rounded-2xl bg-linear-to-br from-primary to-primary-dark font-heading text-lg font-bold text-[#04121F] shadow-[0_12px_30px_-10px_rgba(100,210,255,.9),inset_0_1px_0_rgba(255,255,255,.5)]">M</span>
@@ -63,7 +63,7 @@
 </aside>
 
 <!-- Mobile hamburger -->
-<div class="fixed left-4 top-4 z-50 md:hidden">
+<div class="fixed left-4 top-4 z-50 sidebar:hidden">
   <button (click)="toggleMenu()"
           class="grid h-11 w-11 place-items-center rounded-2xl border border-white/20 bg-white/10 text-text shadow-[0_16px_40px_-16px_rgba(0,0,0,.9),inset_0_1px_0_rgba(255,255,255,.4)] backdrop-blur-xl cursor-pointer transition-colors duration-200 hover:bg-white/20"
           type="button" title="Menu">
@@ -72,7 +72,7 @@
 </div>
 
 @if (isMenuOpen) {
-  <div class="fixed inset-0 z-50 md:hidden">
+  <div class="fixed inset-0 z-50 sidebar:hidden">
     <div class="fixed inset-0 bg-black/60 backdrop-blur-sm" (click)="toggleMenu()"></div>
     <div class="fixed bottom-5 left-5 top-5 flex w-[min(280px,80vw)] flex-col rounded-[28px] border border-white/20 bg-[#0A1424]/90 p-5 shadow-2xl backdrop-blur-2xl">
       <div class="flex items-center gap-3 border-b border-white/10 px-2 pb-4">
